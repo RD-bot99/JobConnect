@@ -64,7 +64,7 @@
     @if ($recentJobs->isNotEmpty())
       <div class="jobs-grid">
         @foreach ($recentJobs as $job)
-          <x-job-card :job="$job" :featured="$loop->index === 1" />
+          <x-job-card :job="$job" />
         @endforeach
       </div>
     @else
