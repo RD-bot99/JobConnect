@@ -35,13 +35,24 @@ changements ont été publiés sur GitHub.
 - La base de l'application est `jobconnect` ; la base séparée des tests est
   `jobconnect_test`.
 - Les migrations et les seeders ont été exécutés sur MySQL 8.
-- Le service de base de données XAMPP (MariaDB) est arrêté et son démarrage
-  automatique a été désactivé. XAMPP n'est pas utilisé par l'application.
+- La table système Aria `mysql.db` de XAMPP était corrompue. Elle a été
+  restaurée hors ligne depuis la copie fournie avec XAMPP ; les anciens
+  fichiers corrompus ont été conservés à côté et dans la sauvegarde.
+- Le contrôle Aria en lecture seule de la table restaurée réussit, et les
+  23 répertoires de données XAMPP sont toujours présents, dont les bases
+  applicatives. Un test MariaDB 10.4.32 sur une copie a confirmé le démarrage
+  et leur visibilité.
+- Seule la table des autorisations par base a été remplacée. Les éventuelles
+  autorisations personnalisées de l'ancienne table ne sont pas réinjectées ;
+  les fichiers originaux sont conservés pour une récupération ultérieure.
+- Le service XAMPP (MariaDB) reste arrêté et en démarrage manuel, car MySQL 8
+  utilise déjà le port `3306`. Les deux serveurs ne doivent pas tourner en
+  même temps sur ce port ; l'application utilise uniquement MySQL 8.
 - Le fichier `.env` local contient les paramètres de connexion, mais reste
   ignoré par Git. Aucun mot de passe local n'est inclus dans ce rapport.
-- Des sauvegardes locales hors du dépôt conservent une copie complète des
-  données XAMPP, un export SQL de toutes les bases MySQL 8 et l'ancienne
-  configuration du service.
+- Des sauvegardes locales hors du dépôt conservent les données XAMPP avant et
+  après le plantage, les fichiers originaux de `mysql.db`, un export SQL de
+  toutes les bases MySQL 8 et l'ancienne configuration du service.
 
 ## Comptes et parcours testés
 
