@@ -1,113 +1,232 @@
-# CORRECTION URGENTE — OFFRES NETFLIX, SPOTIFY ET PAYPAL MANQUANTES
+# JOBCONNECT — PRÉPARATION DE LA VIDÉO DE DÉMONSTRATION ACADÉMIQUE
 
-Tu as effectué la modification graphique des offres existantes, mais tu n'as pas terminé ma demande.
+Nous devons réaliser une vidéo de présentation de notre projet académique JobConnect.
 
-**Le problème : les offres Netflix, Spotify et PayPal n'ont pas été ajoutées comme de véritables offres dans JobConnect.**
+Notre professeur nous a demandé une vidéo de **2 minutes maximum** pour démontrer que nous avons réellement appliqué :
 
-Je veux que tu corriges ce problème maintenant.
+- Le cahier des charges fonctionnel et technique.
+- Le MCD (Modèle Conceptuel de Données).
+- Le MLD (Modèle Logique de Données).
+- La conception de la base de données MySQL.
+- Les fonctionnalités développées dans l'application.
+- Les règles de gestion et de sécurité.
 
-## 1. Ne recommence pas le travail déjà effectué
+Je veux que tu nous prépares un scénario professionnel, précis et facile à suivre pour réaliser cette vidéo.
 
-- Conserve la refonte graphique des offres existantes.
-- Ne supprime aucune offre.
-- Ne casse aucune fonctionnalité.
-- Ne remplace pas les modifications déjà réussies.
-- Travaille uniquement sur les éléments manquants.
+## 1. Présentation du projet
 
-## 2. Ajouter réellement les offres Netflix et Spotify
+JobConnect est une application web de mise en relation entre les candidats et les recruteurs.
 
-Ces deux offres doivent exister dans MySQL et apparaître sur la page publique des offres.
+Technologies utilisées :
+- Laravel 13.
+- PHP 8.5.
+- MySQL 8.
+- Blade.
+- HTML, CSS et JavaScript.
+- Architecture MVC.
 
-### NETFLIX
+Les acteurs principaux :
+- Visiteur.
+- Candidat.
+- Recruteur.
+- Administrateur.
 
-- Entreprise : Netflix
-- Email recruteur : rh@netflix.ma
-- Mot de passe : demo1234
-- Poste : Développeur Full Stack
-- Ville : Casablanca
-- Contrat : CDI
-- Salaire : 18 000 MAD/mois
-- Statut : publiée
+## 2. Les éléments de conception à présenter
 
-Design obligatoire :
-- Dégradé rouge `#E50914` vers noir `#141414`.
-- Effet lumineux rouge.
-- Identité NETFLIX visible.
-- Design Premium cinématographique.
-- Texte blanc et éléments graphiques travaillés.
+### A. Cahier des charges
 
-### SPOTIFY
+Présenter rapidement les besoins auxquels répond JobConnect :
 
-- Entreprise : Spotify
-- Email recruteur : rh@spotify.ma
-- Mot de passe : demo1234
-- Poste : Développeur Web
-- Ville : Rabat
-- Contrat : CDI
-- Salaire : 15 000 MAD/mois
-- Statut : publiée
+- Les visiteurs peuvent consulter les offres.
+- Les candidats peuvent créer un compte, gérer leur profil et postuler.
+- Les recruteurs peuvent gérer leurs entreprises, publier des offres et traiter les candidatures.
+- Les administrateurs peuvent gérer les utilisateurs et les offres.
+- Le système garantit la sécurité et la confidentialité des données.
 
-Design obligatoire :
-- Dégradé vert `#1DB954` vers noir `#121212`.
-- Effet lumineux vert.
-- Identité SPOTIFY visible.
-- Design Premium inspiré de l'univers musical.
-- Texte blanc et éléments graphiques travaillés.
+### B. MCD
 
-## 3. Ajouter PayPal
+Afficher le véritable schéma MCD du projet.
 
-Je veux également une entreprise PayPal et une offre de démonstration.
+Présenter les entités principales :
 
-Design obligatoire :
-- Dégradé bleu PayPal vers noir.
-- Bleu principal `#003087`.
-- Bleu secondaire possible `#0070E0`.
-- Fond sombre.
-- Effet lumineux bleu discret.
-- Identité PAYPAL visible.
-- Design Premium inspiré de l'univers fintech.
+1. UTILISATEUR
+2. PROFIL_CANDIDAT
+3. PROFIL_ENTREPRISE
+4. OFFRE_EMPLOI
+5. CANDIDATURE
+6. COMPETENCE
 
-Si les informations de l'offre PayPal ne sont pas encore définies, demande-moi le poste, la ville, le contrat et le salaire avant de créer l'offre.
+Expliquer brièvement les associations et cardinalités :
 
-## 4. Intégration obligatoire dans l'application
+- Un utilisateur possède éventuellement un profil candidat.
+- Un utilisateur peut gérer un profil entreprise.
+- Une entreprise publie plusieurs offres.
+- Un candidat peut effectuer plusieurs candidatures.
+- Une offre peut recevoir plusieurs candidatures.
+- Les candidats et les offres peuvent être associés à plusieurs compétences.
 
-Pour chaque entreprise :
+### C. MLD
 
-- Créer réellement le compte recruteur si nécessaire.
-- Créer le profil entreprise.
-- Créer l'offre dans MySQL.
-- Utiliser les relations et modèles existants.
-- Afficher l'offre sur la page publique.
-- Afficher l'offre dans les espaces concernés.
-- Permettre l'accès à la page de détails.
-- Permettre aux candidats de postuler.
-- Permettre au recruteur de gérer uniquement ses propres offres.
+Afficher le véritable schéma MLD.
 
-Utiliser un seeder idempotent pour éviter les doublons.
+Expliquer rapidement :
+- Les clés primaires (PK).
+- Les clés étrangères (FK).
+- Les relations entre les tables.
+- L'unicité de l'adresse e-mail.
+- La contrainte UNIQUE sur le couple candidat/offre pour empêcher les candidatures en double.
 
-## 5. Vérification obligatoire
+Présenter la correspondance entre les noms du modèle de conception et les tables Laravel :
 
-Ne me dis pas que les offres sont ajoutées simplement parce que tu as modifié le CSS.
+| MCD / MLD | Laravel |
+|---|---|
+| UTILISATEUR | users |
+| PROFIL_CANDIDAT | candidate_profiles |
+| PROFIL_ENTREPRISE | company_profiles |
+| OFFRE_EMPLOI | jobs |
+| CANDIDATURE | applications |
+| COMPETENCE | skills |
+| PROFIL_COMPETENCE | candidate_skill |
+| OFFRE_COMPETENCE | job_skill |
 
-Je veux des preuves :
+**Attention :** vérifie le MCD et le MLD dans nos documents de conception, puis compare-les avec les migrations et les tables réellement présentes dans MySQL. Ne présente jamais une table ou une relation comme implémentée si elle n'existe pas réellement dans notre application.
 
-1. Vérifier les trois entreprises dans MySQL.
-2. Vérifier les comptes recruteurs.
-3. Vérifier les offres et leurs relations.
-4. Vérifier leur présence sur `/offres`.
-5. Vérifier les pages de détails.
-6. Vérifier les couleurs et dégradés spécifiques.
-7. Tester l'affichage mobile et ordinateur.
-8. Vérifier le fonctionnement des candidatures.
+## 3. Les fonctionnalités à montrer dans l'application
 
-## 6. Sécurité
+Je veux que tu sélectionnes les démonstrations les plus importantes pour tenir dans les deux minutes.
 
-- Ne modifie aucune migration.
-- Ne modifie pas la structure de la base de données.
-- Ne lance jamais `migrate:fresh`.
-- Ne supprime aucune donnée.
-- Ne touche pas aux sauvegardes.
-- Ne casse pas le design des autres offres.
-- Exécute les tests sur `jobconnect_test`.
+### A. Espace public
 
-**OBJECTIF : je veux voir trois véritables entreprises et leurs offres dans JobConnect : NETFLIX en rouge/noir, SPOTIFY en vert/noir et PAYPAL en bleu/noir. Je ne veux pas uniquement des modifications visuelles sur les offres existantes.**
+Montrer :
+- La page d'accueil.
+- La liste des offres.
+- La recherche et les filtres.
+- Les détails d'une offre.
+- Le bouton permettant de postuler ou de se connecter.
+
+### B. Espace candidat
+
+Montrer :
+- La connexion d'un candidat.
+- Son tableau de bord.
+- Son profil.
+- La consultation des offres.
+- Une candidature avec dépôt d'un CV PDF.
+- La liste de ses candidatures et leur statut.
+
+### C. Espace recruteur
+
+Montrer :
+- La connexion du recruteur.
+- Son tableau de bord.
+- La création ou la gestion d'une offre.
+- La consultation des candidatures reçues.
+- La consultation d'un CV PDF.
+- L'acceptation ou le refus d'une candidature.
+
+### D. Espace administrateur
+
+Montrer :
+- La connexion administrateur.
+- Le tableau de bord.
+- La liste des utilisateurs.
+- La suspension ou la réactivation d'un compte.
+- La gestion des offres.
+
+### E. Sécurité et règles de gestion
+
+Faire apparaître rapidement des preuves de fonctionnement :
+
+- Une candidature en double est refusée.
+- Un candidat ne peut pas gérer les offres.
+- Un recruteur ne peut gérer que ses propres offres.
+- Un CV reste privé et son téléchargement nécessite une autorisation.
+- Un compte suspendu ne peut plus accéder normalement à son espace.
+
+## 4. Organisation obligatoire de la vidéo
+
+Propose un scénario de maximum 2 minutes, avec un découpage temporel précis.
+
+Pour chaque séquence, indique :
+
+1. Le temps de début et de fin.
+2. Ce qui doit apparaître à l'écran.
+3. La page ou le fichier à ouvrir.
+4. L'action exacte à effectuer.
+5. Le texte à prononcer pendant la séquence.
+6. Les éléments importants à mettre en évidence.
+
+La vidéo doit être dynamique. Évite les longues explications théoriques.
+
+Je veux notamment un équilibre entre :
+- La conception (cahier des charges, MCD, MLD).
+- La réalisation (application Laravel).
+- La validation (fonctionnalités et sécurité).
+
+## 5. Script oral complet
+
+Rédige un texte oral en français, naturel et professionnel, facile à mémoriser.
+
+Le texte doit :
+- Durer environ 1 minute 45 à 1 minute 55.
+- Utiliser des phrases courtes.
+- Expliquer clairement le rôle du MCD et du MLD.
+- Présenter les fonctionnalités essentielles.
+- Montrer le lien entre la conception et la réalisation.
+- Terminer par une conclusion professionnelle.
+
+Ne pas dépasser les deux minutes.
+
+## 6. Préparation technique de l'enregistrement
+
+Donne-nous une checklist avant l'enregistrement :
+
+- Démarrer MySQL.
+- Démarrer Laravel.
+- Vérifier que la page d'accueil fonctionne.
+- Préparer les comptes de démonstration.
+- Préparer un CV PDF de test.
+- Préparer une offre et une candidature existantes.
+- Ouvrir les images du MCD et du MLD.
+- Préparer les pages à afficher dans le navigateur.
+- Vérifier que les données de démonstration sont cohérentes.
+- Éviter les manipulations longues pendant l'enregistrement.
+
+Précise également les captures d'écran ou documents à préparer avant de filmer.
+
+## 7. Répartition entre les trois membres
+
+Notre équipe est composée de trois membres.
+
+Propose une répartition équilibrée :
+- Membre 1 : conception et base de données (cahier des charges, MCD, MLD).
+- Membre 2 : fonctionnalités candidat et recruteur.
+- Membre 3 : administration, sécurité et conclusion.
+
+Adapte cette répartition si une autre organisation permet une vidéo plus fluide.
+
+## 8. Règles importantes
+
+- La durée totale ne doit jamais dépasser 2 minutes.
+- Ne pas essayer de montrer toutes les fonctionnalités en détail.
+- Choisir les démonstrations les plus représentatives du cahier des charges.
+- Ne pas inventer de fonctionnalités.
+- Ne pas annoncer une fonctionnalité comme fonctionnelle sans l'avoir vérifiée.
+- Ne pas présenter les schémas de conception comme preuve de leur implémentation : montrer aussi les tables et les fonctionnalités réelles.
+- Ne pas passer du temps à expliquer le code source.
+- Ne pas montrer de mots de passe ou de données personnelles sensibles.
+- Utiliser des transitions simples et professionnelles.
+
+## 9. Résultat attendu
+
+Fournis-nous :
+
+1. Un storyboard complet avec chronométrage.
+2. Le script oral complet.
+3. La liste exacte des pages à montrer.
+4. La liste des captures d'écran à préparer.
+5. Les actions à effectuer dans chaque espace.
+6. La répartition des tâches entre les trois membres.
+7. Une checklist finale avant l'enregistrement.
+
+**OBJECTIF : réaliser une vidéo académique de 2 minutes maximum qui prouve clairement que JobConnect respecte son cahier des charges, sa conception MCD/MLD et ses fonctionnalités réellement développées.**
