@@ -1,46 +1,126 @@
-Les étapes précédentes sont terminées et les tests automatisés affichent 35 tests réussis et 251 assertions.
+# JOBCONNECT — PRÉPARATION DE LA VIDÉO ACADÉMIQUE (2 MINUTES)
 
-Je veux maintenant effectuer une dernière vérification avant tout commit ou push.
+Notre application JobConnect est proche de sa version finale.
 
-IMPORTANT : ne committe rien et ne pousse rien sur GitHub.
+Les tests automatisés précédents ont donné :
+- 35 tests réussis.
+- 251 assertions réussies.
+- Base de test : `jobconnect_test`.
+- Les fonctionnalités principales ont été vérifiées.
+- Les modifications restent locales, non commitées et non poussées.
 
-### 1. Vérification responsive
-- Ouvre l'espace administrateur.
-- Teste les tableaux à 375 px, 768 px et 1024 px.
-- Vérifie les filtres, boutons, colonnes, liens et fiches utilisateur.
-- Corrige les problèmes d'affichage réellement constatés.
-- Vérifie également les pages candidat et recruteur sur mobile.
+Je souhaite maintenant préparer une vidéo académique de **2 minutes maximum** destinée à notre professeur.
 
-### 2. Vérification fonctionnelle manuelle
-Vérifie les parcours suivants :
-- Visiteur : consultation, recherche et détail d'une offre.
-- Candidat : connexion, modification du profil, candidature et suivi.
-- Recruteur : connexion, gestion de ses offres et candidatures.
-- Administrateur : gestion des utilisateurs et des offres.
+## 1. Objectif de la vidéo
 
-Vérifie également les accès interdits entre les rôles.
+La vidéo doit démontrer concrètement que notre application respecte le cahier des charges et que nous avons réalisé le travail demandé.
 
-### 3. Vérification Git et sécurité
-- Examine `git status`.
-- Examine le diff complet des modifications.
-- Vérifie qu'aucun `.env`, mot de passe, CV ou fichier privé ne sera ajouté au commit.
-- Vérifie que les changements ne suppriment pas de fonctionnalités existantes.
-- Confirme que les modifications sont toujours locales.
+Elle doit présenter :
+- Le contexte et l'objectif de JobConnect.
+- Le cahier des charges et les acteurs.
+- La conception de la base de données : MCD et MLD.
+- La base de données MySQL réellement utilisée.
+- Les principales fonctionnalités de l'application.
+- Les mécanismes de sécurité importants.
 
-### 4. Tests finaux
-Exécute les tests sur `jobconnect_test` uniquement.
-Confirme le nombre exact de tests et d'assertions.
-Ne touche jamais à la base principale `jobconnect`.
+## 2. Vérification des documents de conception
 
-### 5. Rapport final
-Présente :
-- Les vérifications réalisées.
-- Les problèmes détectés et corrigés.
-- Les problèmes restant à résoudre.
-- Le résultat des tests.
-- La liste des fichiers modifiés.
-- Ton avis sur la conformité au cahier des charges.
+Avant de préparer le storyboard :
+- Recherche les documents MCD et MLD réellement présents dans le dépôt.
+- Vérifie les schémas disponibles et leur cohérence avec les migrations et la base actuelle.
+- Si aucun document validé n'existe, propose de créer les vrais schémas à partir de la structure actuelle.
+- Ne présente jamais un MCD ou un MLD inventé comme un document officiel déjà validé.
 
-Ne réalise aucun commit, aucun push et aucune opération destructive.
+Attention :
+Les compétences du candidat sont stockées dans un champ texte de `candidate_profiles`.
 
-Attends ma validation avant toute publication sur GitHub.
+Les tables `skills`, `candidate_skill` et `job_skill` ne sont pas implémentées. Ne les présente pas comme existantes.
+
+Les principales tables actuelles sont :
+- `users`
+- `candidate_profiles`
+- `company_profiles`
+- `jobs`
+- `applications`
+
+La contrainte d'unicité des candidatures est bien présente.
+
+## 3. Organisation de la vidéo
+
+La vidéo doit durer entre 1 min 50 et 2 min maximum.
+
+Propose un storyboard clair avec le chronométrage suivant, à adapter si nécessaire :
+
+- 00:00–00:12 : introduction et présentation de JobConnect.
+- 00:12–00:30 : cahier des charges, acteurs et conception.
+- 00:30–00:45 : MCD, MLD et base MySQL.
+- 00:45–01:00 : espace visiteur et consultation des offres.
+- 01:00–01:20 : espace candidat et candidature.
+- 01:20–01:38 : espace recruteur.
+- 01:38–01:52 : espace administrateur et sécurité.
+- 01:52–02:00 : conclusion.
+
+Il est important de ne pas surcharger la vidéo. Sélectionne les démonstrations les plus représentatives.
+
+## 4. Script oral
+
+Nous sommes une équipe de 3 membres.
+
+Rédige un texte oral en français, naturel, académique et facile à mémoriser.
+
+Répartis équitablement les interventions entre les trois membres.
+
+Le texte doit :
+- Respecter strictement la durée.
+- Être compréhensible pour un professeur.
+- Employer les termes techniques correctement.
+- Éviter les longues explications.
+- Correspondre exactement aux fonctionnalités réellement implémentées.
+
+## 5. Captures et démonstrations
+
+Pour chaque séquence, indique :
+- Ce qui doit apparaître à l'écran.
+- La page exacte à ouvrir.
+- L'action précise à réaliser.
+- Les captures d'écran à préparer.
+- Le texte oral correspondant.
+
+Privilégie les démonstrations rapides plutôt que les longues navigations.
+
+Ne montre aucun mot de passe, CV privé, donnée personnelle ou information confidentielle.
+
+## 6. Technologies à présenter
+
+Vérifie dans le projet avant de les annoncer :
+- Laravel 13.
+- PHP 8.5.
+- MySQL 8.
+- Blade.
+- HTML, CSS et JavaScript.
+- Architecture MVC.
+
+Ne mentionne aucune technologie qui n'est pas réellement utilisée.
+
+## 7. Livrables attendus
+
+Présente dans cet ordre :
+
+1. État de préparation de la vidéo et éventuels éléments manquants.
+2. Storyboard détaillé avec chronométrage.
+3. Script oral complet réparti entre les trois membres.
+4. Liste des pages et actions à filmer.
+5. Liste des captures d'écran à préparer.
+6. Conseils de montage pour une vidéo académique professionnelle de deux minutes.
+
+## 8. Consignes importantes
+
+- Ne modifie pas les fonctionnalités de l'application.
+- Ne modifie pas la base de données.
+- Ne fais aucun commit ni push GitHub.
+- N'invente aucune fonctionnalité ou preuve.
+- Ne prétends pas qu'un schéma existe s'il n'existe pas.
+- Ne dépasse jamais les deux minutes.
+- Utilise des informations vérifiées dans le dépôt.
+
+**Commence par analyser les documents et l'état réel du projet, puis prépare les livrables demandés.**
