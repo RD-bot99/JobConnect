@@ -1,86 +1,113 @@
-# EXIGENCE PRIORITAIRE — VÉRITABLE REFONTE GRAPHIQUE PREMIUM DES CARTES D'OFFRES
+# CORRECTION URGENTE — OFFRES NETFLIX, SPOTIFY ET PAYPAL MANQUANTES
 
-Je ne souhaite absolument pas obtenir de simples cartes avec un dégradé de deux couleurs, du texte blanc et des coins arrondis.
+Tu as effectué la modification graphique des offres existantes, mais tu n'as pas terminé ma demande.
 
-Je veux un véritable travail de direction artistique et de design UI/UX professionnel.
+**Le problème : les offres Netflix, Spotify et PayPal n'ont pas été ajoutées comme de véritables offres dans JobConnect.**
 
-Inspire-toi des interfaces SaaS Premium modernes, du Glassmorphism sophistiqué, des interfaces cinématographiques et des dashboards haut de gamme.
+Je veux que tu corriges ce problème maintenant.
 
-## 1. Structure visuelle des cartes
+## 1. Ne recommence pas le travail déjà effectué
 
-Chaque carte doit présenter une composition graphique travaillée :
+- Conserve la refonte graphique des offres existantes.
+- Ne supprime aucune offre.
+- Ne casse aucune fonctionnalité.
+- Ne remplace pas les modifications déjà réussies.
+- Travaille uniquement sur les éléments manquants.
 
-- Un arrière-plan profond avec plusieurs niveaux de couleurs.
-- Des dégradés multicouches et des lumières diffuses.
-- Des effets de profondeur et de transparence subtils.
-- Une zone dédiée à l'identité visuelle de l'entreprise.
-- Le nom de l'entreprise clairement mis en valeur.
-- Un titre de poste avec une typographie forte et élégante.
-- Le salaire présenté comme un élément visuel important.
-- Des informations secondaires organisées avec des icônes discrètes.
-- Des badges élégants pour la ville et le contrat.
-- Un bouton « Voir l'offre » parfaitement intégré au design.
-- Des séparations et espacements équilibrés.
+## 2. Ajouter réellement les offres Netflix et Spotify
 
-## 2. Chaque entreprise possède son propre univers graphique
+Ces deux offres doivent exister dans MySQL et apparaître sur la page publique des offres.
 
-Ne te contente pas de remplacer une couleur par une autre.
+### NETFLIX
 
-Netflix doit avoir une identité cinématographique sombre et spectaculaire.
+- Entreprise : Netflix
+- Email recruteur : rh@netflix.ma
+- Mot de passe : demo1234
+- Poste : Développeur Full Stack
+- Ville : Casablanca
+- Contrat : CDI
+- Salaire : 18 000 MAD/mois
+- Statut : publiée
 
-Spotify doit avoir une identité musicale moderne avec des effets lumineux verts.
+Design obligatoire :
+- Dégradé rouge `#E50914` vers noir `#141414`.
+- Effet lumineux rouge.
+- Identité NETFLIX visible.
+- Design Premium cinématographique.
+- Texte blanc et éléments graphiques travaillés.
 
-PayPal doit avoir une identité fintech technologique avec des nuances de bleu.
+### SPOTIFY
 
-Les autres entreprises doivent également posséder une palette et une composition adaptées à leur identité.
+- Entreprise : Spotify
+- Email recruteur : rh@spotify.ma
+- Mot de passe : demo1234
+- Poste : Développeur Web
+- Ville : Rabat
+- Contrat : CDI
+- Salaire : 15 000 MAD/mois
+- Statut : publiée
 
-Chaque entreprise doit être reconnaissable immédiatement.
+Design obligatoire :
+- Dégradé vert `#1DB954` vers noir `#121212`.
+- Effet lumineux vert.
+- Identité SPOTIFY visible.
+- Design Premium inspiré de l'univers musical.
+- Texte blanc et éléments graphiques travaillés.
 
-## 3. Animations et interactions
+## 3. Ajouter PayPal
 
-Ajouter des interactions professionnelles :
+Je veux également une entreprise PayPal et une offre de démonstration.
 
-- Animation douce à l'apparition des cartes.
-- Effet de profondeur au survol.
-- Élévation légère.
-- Intensification subtile des lumières.
-- Transitions fluides.
-- Animations discrètes des éléments graphiques.
-- Effets hover sur les boutons.
+Design obligatoire :
+- Dégradé bleu PayPal vers noir.
+- Bleu principal `#003087`.
+- Bleu secondaire possible `#0070E0`.
+- Fond sombre.
+- Effet lumineux bleu discret.
+- Identité PAYPAL visible.
+- Design Premium inspiré de l'univers fintech.
 
-Respecter `prefers-reduced-motion`.
+Si les informations de l'offre PayPal ne sont pas encore définies, demande-moi le poste, la ville, le contrat et le salaire avant de créer l'offre.
 
-## 4. Qualité graphique
+## 4. Intégration obligatoire dans l'application
 
-Je veux un résultat qui ressemble à une véritable plateforme SaaS Premium développée par une équipe professionnelle.
+Pour chaque entreprise :
 
-Éviter absolument :
-- Les cartes trop simples.
-- Les dégradés basiques sans profondeur.
-- Les designs répétitifs.
-- Les couleurs trop agressives.
-- Les effets lumineux excessifs.
-- Les informations mal alignées.
-- Les cartes trop chargées.
+- Créer réellement le compte recruteur si nécessaire.
+- Créer le profil entreprise.
+- Créer l'offre dans MySQL.
+- Utiliser les relations et modèles existants.
+- Afficher l'offre sur la page publique.
+- Afficher l'offre dans les espaces concernés.
+- Permettre l'accès à la page de détails.
+- Permettre aux candidats de postuler.
+- Permettre au recruteur de gérer uniquement ses propres offres.
 
-## 5. Cohérence de toute la plateforme
+Utiliser un seeder idempotent pour éviter les doublons.
 
-Toutes les cartes doivent appartenir au même système graphique Premium, mais chaque entreprise doit avoir sa propre personnalité.
+## 5. Vérification obligatoire
 
-Conserver une excellente lisibilité, une hiérarchie visuelle claire et une interface responsive sur ordinateur, tablette et mobile.
+Ne me dis pas que les offres sont ajoutées simplement parce que tu as modifié le CSS.
 
-## 6. Validation visuelle obligatoire
+Je veux des preuves :
 
-Après l'intégration :
+1. Vérifier les trois entreprises dans MySQL.
+2. Vérifier les comptes recruteurs.
+3. Vérifier les offres et leurs relations.
+4. Vérifier leur présence sur `/offres`.
+5. Vérifier les pages de détails.
+6. Vérifier les couleurs et dégradés spécifiques.
+7. Tester l'affichage mobile et ordinateur.
+8. Vérifier le fonctionnement des candidatures.
 
-1. Afficher toutes les offres sur la page publique.
-2. Vérifier que les cartes ont réellement des designs différents.
-3. Tester les effets hover.
-4. Tester les animations.
-5. Vérifier les détails des offres.
-6. Vérifier les affichages sur ordinateur et mobile.
-7. Corriger les problèmes visuels avant de déclarer le travail terminé.
+## 6. Sécurité
 
-Ne considère pas le travail terminé simplement parce que le CSS fonctionne techniquement.
+- Ne modifie aucune migration.
+- Ne modifie pas la structure de la base de données.
+- Ne lance jamais `migrate:fresh`.
+- Ne supprime aucune donnée.
+- Ne touche pas aux sauvegardes.
+- Ne casse pas le design des autres offres.
+- Exécute les tests sur `jobconnect_test`.
 
-**Je veux une véritable transformation visuelle Premium, pas une simple modification de couleurs.**
+**OBJECTIF : je veux voir trois véritables entreprises et leurs offres dans JobConnect : NETFLIX en rouge/noir, SPOTIFY en vert/noir et PAYPAL en bleu/noir. Je ne veux pas uniquement des modifications visuelles sur les offres existantes.**
