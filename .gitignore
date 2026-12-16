@@ -1,0 +1,9 @@
+node_modules/
+dist/
+vendor/
+.env
+.env.*
+!.env.example
+.bolt/
+storage/logs/
+.phpunit.cache/
