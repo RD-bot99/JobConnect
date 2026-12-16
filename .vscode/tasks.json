@@ -2,16 +2,18 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"label": "Démarrer JobConnect (Vite)",
+			"label": "Démarrer JobConnect (Laravel)",
 			"type": "shell",
-			"command": "npm.cmd",
+			"command": "php",
 			"args": [
-				"run",
-				"dev",
-				"--",
-				"--host",
-				"127.0.0.1"
+				"artisan",
+				"serve",
+				"--host=127.0.0.1",
+				"--port=8000"
 			],
+			"options": {
+				"cwd": "${workspaceFolder}\\jobconnect-laravel"
+			},
 			"isBackground": true,
 			"problemMatcher": []
 		}

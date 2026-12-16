@@ -1,8 +1,11 @@
 # JobConnect V2 — Guide de migration vers Laravel 11+ & MySQL
 
-Ce dossier `laravel-port/` contient l’ensemble des fichiers sources prêts à être intégrés dans un véritable projet **Laravel 11+ (PHP 8.2+)** avec **MySQL**, tout en conservant le prototype Vite fonctionnel dans le dossier parent.
+Le dossier `laravel-port/` conserve les sources du portage. L'application Laravel
+exécutable et configurée se trouve maintenant dans `jobconnect-laravel/` ;
+consultez le [`README.md`](../README.md) à la racine pour la démarrer.
 
-> **Important :** Aucun exécutable PHP/Composer/MySQL n’est présent dans l’environnement de génération initial. Les fichiers ci-dessous n’ont donc pas encore été exécutés contre un serveur PHP/MySQL ; suivez ce guide étape par étape sur votre poste Windows pour installer, migrer, seeder et tester l’application localement.
+Ce guide garde les détails de migration et la liste des scénarios de validation,
+notamment si vous devez reconstruire l'intégration depuis un projet Laravel neuf.
 
 ---
 

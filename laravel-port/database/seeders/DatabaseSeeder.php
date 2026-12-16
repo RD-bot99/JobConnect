@@ -12,7 +12,7 @@ class DatabaseSeeder extends Seeder
             AdminSeeder::class,
         ]);
 
-        if (app()->isLocal()) {
+        if (app()->environment(['local', 'testing'])) {
             $this->call([
                 DemoSeeder::class,
             ]);

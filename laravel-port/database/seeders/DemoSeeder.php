@@ -15,7 +15,7 @@ class DemoSeeder extends Seeder
 {
     public function run(): void
     {
-        if (! app()->isLocal()) {
+        if (! app()->environment(['local', 'testing'])) {
             return;
         }
 

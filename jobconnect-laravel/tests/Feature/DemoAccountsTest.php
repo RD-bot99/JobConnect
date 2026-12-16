@@ -1,0 +1,200 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Application;
+use App\Models\Job;
+use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class DemoAccountsTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Storage::fake('local');
+        $this->seed(DatabaseSeeder::class);
+    }
+
+    public function test_demo_accounts_can_sign_in_to_their_role_dashboards(): void
+    {
+        $accounts = [
+            ['yasmine@jobconnect.ma', 'demo1234', 'candidate.dashboard'],
+            ['karim@jobconnect.ma', 'demo1234', 'candidate.dashboard'],
+            ['rh@atlas.ma', 'demo1234', 'recruiter.dashboard'],
+            ['jobs@medina.ma', 'demo1234', 'recruiter.dashboard'],
+            ['admin@jobconnect.ma', 'test-only-admin-password', 'admin.dashboard'],
+        ];
+
+        foreach ($accounts as [$email, $password, $dashboard]) {
+            $this->post(route('login.store'), [
+                'email' => $email,
+                'password' => $password,
+            ])->assertRedirect(route($dashboard));
+
+            $this->get(route($dashboard))->assertOk();
+            $this->post(route('logout'))->assertRedirect(route('home'));
+        }
+    }
+
+    public function test_suspended_demo_account_cannot_sign_in(): void
+    {
+        $this->from(route('login'))
+            ->post(route('login.store'), [
+                'email' => 'omar@jobconnect.ma',
+                'password' => 'demo1234',
+            ])
+            ->assertRedirect(route('login'))
+            ->assertSessionHas('error');
+
+        $this->assertGuest();
+    }
+
+    public function test_demo_roles_cannot_open_another_role_dashboard(): void
+    {
+        $candidate = User::where('email', 'yasmine@jobconnect.ma')->firstOrFail();
+        $recruiter = User::where('email', 'rh@atlas.ma')->firstOrFail();
+
+        $this->actingAs($candidate)
+            ->get(route('admin.dashboard'))
+            ->assertForbidden();
+
+        $this->actingAs($candidate)
+            ->get(route('recruiter.dashboard'))
+            ->assertForbidden();
+
+        $this->actingAs($recruiter)
+            ->get(route('candidate.dashboard'))
+            ->assertForbidden();
+
+        $this->actingAs($recruiter)
+            ->get(route('admin.dashboard'))
+            ->assertForbidden();
+    }
+
+    public function test_guests_are_redirected_from_private_dashboards(): void
+    {
+        $this->get(route('candidate.dashboard'))->assertRedirect(route('login'));
+        $this->get(route('recruiter.dashboard'))->assertRedirect(route('login'));
+        $this->get(route('admin.dashboard'))->assertRedirect(route('login'));
+    }
+
+    public function test_seeded_public_job_list_is_available(): void
+    {
+        $this->get(route('jobs.index'))
+            ->assertOk()
+            ->assertSee('Développeur web junior');
+    }
+
+    public function test_candidate_can_upload_a_pdf_and_duplicate_applications_are_blocked(): void
+    {
+        $candidate = User::where('email', 'yasmine@jobconnect.ma')->firstOrFail();
+        $job = Job::where('title', 'Product Designer')->firstOrFail();
+        $initialCount = Application::count();
+
+        $this->actingAs($candidate)
+            ->post(route('candidate.applications.store', $job), [
+                'cv' => UploadedFile::fake()->createWithContent(
+                    'cv.pdf',
+                    "%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF\n"
+                ),
+                'motivation' => 'Je souhaite rejoindre votre équipe.',
+            ])
+            ->assertRedirect();
+
+        $application = Application::query()
+            ->where('job_id', $job->id)
+            ->whereHas('candidateProfile', fn ($query) => $query->where('user_id', $candidate->id))
+            ->firstOrFail();
+
+        $this->assertSame($initialCount + 1, Application::count());
+        Storage::disk('local')->assertExists($application->cv_path);
+
+        $this->post(route('candidate.applications.store', $job), [
+            'cv' => UploadedFile::fake()->createWithContent('duplicate.pdf', "%PDF-1.4\n%%EOF\n"),
+        ])
+            ->assertRedirect(route('candidate.applications.show', $application))
+            ->assertSessionHas('warning');
+
+        $this->assertSame($initialCount + 1, Application::count());
+    }
+
+    public function test_recruiters_can_decide_only_on_their_own_pending_applications(): void
+    {
+        $atlas = User::where('email', 'rh@atlas.ma')->firstOrFail();
+        $medina = User::where('email', 'jobs@medina.ma')->firstOrFail();
+
+        $atlasApplication = Application::query()
+            ->where('status', 'pending')
+            ->whereHas('job.companyProfile', fn ($query) => $query->where('user_id', $atlas->id))
+            ->firstOrFail();
+        $medinaApplication = Application::query()
+            ->where('status', 'pending')
+            ->whereHas('job.companyProfile', fn ($query) => $query->where('user_id', $medina->id))
+            ->firstOrFail();
+
+        $this->actingAs($atlas)
+            ->patch(route('recruiter.applications.accept', $atlasApplication))
+            ->assertRedirect();
+        $this->assertDatabaseHas('applications', [
+            'id' => $atlasApplication->id,
+            'status' => 'accepted',
+        ]);
+
+        $this->patch(route('recruiter.applications.reject', $medinaApplication))
+            ->assertForbidden();
+
+        $this->actingAs($medina)
+            ->patch(route('recruiter.applications.reject', $medinaApplication))
+            ->assertRedirect();
+        $this->assertDatabaseHas('applications', [
+            'id' => $medinaApplication->id,
+            'status' => 'rejected',
+        ]);
+    }
+
+    public function test_candidates_can_download_only_their_own_cv(): void
+    {
+        $yasmine = User::where('email', 'yasmine@jobconnect.ma')->firstOrFail();
+        $karim = User::where('email', 'karim@jobconnect.ma')->firstOrFail();
+        $application = Application::query()
+            ->whereHas('candidateProfile', fn ($query) => $query->where('user_id', $yasmine->id))
+            ->firstOrFail();
+
+        $this->get('/storage/'.$application->cv_path)->assertForbidden();
+
+        $this->actingAs($yasmine)
+            ->get(route('applications.cv.download', $application))
+            ->assertOk()
+            ->assertDownload();
+
+        $this->actingAs($karim)
+            ->get(route('applications.cv.download', $application))
+            ->assertForbidden();
+    }
+
+    public function test_public_registration_rejects_the_admin_role(): void
+    {
+        $this->from(route('register'))
+            ->post(route('register.store'), [
+                'name' => 'Attempted Admin',
+                'email' => 'attempted-admin@example.test',
+                'role' => 'admin',
+                'password' => 'local-password-123',
+                'password_confirmation' => 'local-password-123',
+            ])
+            ->assertRedirect(route('register'))
+            ->assertSessionHasErrors('role');
+
+        $this->assertDatabaseMissing('users', [
+            'email' => 'attempted-admin@example.test',
+        ]);
+    }
+}
