@@ -47,6 +47,8 @@ Présenter rapidement les besoins auxquels répond JobConnect :
 
 Afficher le véritable schéma MCD du projet.
 
+**Disponibilité des schémas :** aucun fichier MCD ou MLD identifiable n'a été trouvé dans le dépôt au 16 décembre 2026. Vérifie à nouveau les documents disponibles avant de préparer la vidéo. Si les schémas originaux sont toujours absents, ne prétends pas les afficher : demande-les à l'équipe ou propose un MCD/MLD reconstruit à partir des migrations et de la base réelle, clairement identifié comme une reconstruction validée.
+
 Présenter les entités principales :
 
 1. UTILISATEUR
@@ -85,15 +87,19 @@ Présenter la correspondance entre les noms du modèle de conception et les tabl
 | PROFIL_ENTREPRISE | company_profiles |
 | OFFRE_EMPLOI | jobs |
 | CANDIDATURE | applications |
-| COMPETENCE | skills |
-| PROFIL_COMPETENCE | candidate_skill |
-| OFFRE_COMPETENCE | job_skill |
+| COMPETENCE | Non présente comme table dans la base actuelle |
+| PROFIL_COMPETENCE | Non présente dans la base actuelle |
+| OFFRE_COMPETENCE | Non présente dans la base actuelle |
 
 **Attention :** vérifie le MCD et le MLD dans nos documents de conception, puis compare-les avec les migrations et les tables réellement présentes dans MySQL. Ne présente jamais une table ou une relation comme implémentée si elle n'existe pas réellement dans notre application.
+
+**Constat technique à revérifier avant l'enregistrement :** le schéma MySQL actuellement observé contient `users`, `candidate_profiles`, `company_profiles`, `jobs` et `applications`, ainsi que les tables de support Laravel. Il ne contient pas de tables `skills`, `candidate_skill` ou `job_skill`. Les compétences candidat sont stockées dans le champ texte `candidate_profiles.skills`, sans relation normalisée aux offres. À moins que le schéma ait évolué, présente ces éléments comme non implémentés, pas comme des fonctionnalités existantes. La base possède bien une contrainte UNIQUE sur `applications(candidate_profile_id, job_id)` et une adresse e-mail unique sur `users.email` ; confirme-les dans les migrations et dans la base avant de les annoncer.
 
 ## 3. Les fonctionnalités à montrer dans l'application
 
 Je veux que tu sélectionnes les démonstrations les plus importantes pour tenir dans les deux minutes.
+
+Ne montre pas chaque action de chaque espace en détail. Priorise quelques preuves représentatives, utilise des coupes rapides pour les autres rôles et indique ce qui est résumé plutôt que réellement manipulé à l'écran. Chaque séquence doit servir le fil conducteur conception → réalisation → validation.
 
 ### A. Espace public
 
@@ -147,6 +153,8 @@ Faire apparaître rapidement des preuves de fonctionnement :
 
 Propose un scénario de maximum 2 minutes, avec un découpage temporel précis.
 
+Le minutage de toutes les séquences, transitions, titres et conclusion doit totaliser au plus 2 minutes. Vise environ 1 minute 50 au total pour garder une petite marge.
+
 Pour chaque séquence, indique :
 
 1. Le temps de début et de fin.
@@ -175,7 +183,7 @@ Le texte doit :
 - Montrer le lien entre la conception et la réalisation.
 - Terminer par une conclusion professionnelle.
 
-Ne pas dépasser les deux minutes.
+Chronomètre le texte en le lisant à voix haute et ajuste-le pour qu'il reste entre 1 minute 45 et 1 minute 55 à un débit naturel. Le script, les transitions et les écrans de titre doivent tenir ensemble dans la limite de 2 minutes.
 
 ## 6. Préparation technique de l'enregistrement
 
@@ -187,9 +195,10 @@ Donne-nous une checklist avant l'enregistrement :
 - Préparer les comptes de démonstration.
 - Préparer un CV PDF de test.
 - Préparer une offre et une candidature existantes.
-- Ouvrir les images du MCD et du MLD.
+- Ouvrir les schémas MCD/MLD vérifiés, ou les reconstructions clairement identifiées si les originaux sont absents.
 - Préparer les pages à afficher dans le navigateur.
 - Vérifier que les données de démonstration sont cohérentes.
+- Vérifier les tables et contraintes réellement présentes dans MySQL.
 - Éviter les manipulations longues pendant l'enregistrement.
 
 Précise également les captures d'écran ou documents à préparer avant de filmer.
