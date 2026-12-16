@@ -1,4 +1,4 @@
-# JobConnect V2 — Guide de migration vers Laravel 11+ & MySQL
+# JobConnect V2 — Guide de migration vers Laravel 11+ & MySQL 8
 
 Le dossier `laravel-port/` conserve les sources du portage. L'application Laravel
 exécutable et configurée se trouve maintenant dans `jobconnect-laravel/` ;
@@ -32,7 +32,7 @@ notamment si vous devez reconstruire l'intégration depuis un projet Laravel neu
 Vérifiez que les outils suivants sont installés et disponibles dans votre terminal :
 - **PHP >= 8.2** (avec extensions `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`)
 - **Composer**
-- **MySQL 8.0+ / MariaDB 10.6+** (via Laragon, XAMPP, WAMP ou MySQL Server)
+- **MySQL Community Server 8.0+** (installé via MySQL Installer)
 
 ---
 

@@ -8,7 +8,7 @@ recruteurs et les administrateurs. Le projet Laravel exécutable se trouve dans
 
 - PHP 8.3+ avec `pdo_mysql`, `mbstring`, `openssl` et `fileinfo`
 - Composer
-- MySQL 8+ ou MariaDB 10.6+
+- MySQL Community Server 8.0+
 
 ## Démarrage local
 
