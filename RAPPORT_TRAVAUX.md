@@ -26,18 +26,22 @@ changements ont été publiés sur GitHub.
 
 - Le moteur configuré et testé est **MySQL Community Server 8.0.40**, avec le
   pilote `mysql` de Laravel.
-- L'instance MySQL locale testée répondait sur le port `3307`.
+- Le service Windows `MySQL80` démarre MySQL 8 automatiquement sur
+  `127.0.0.1:3306`, le port MySQL standard.
+- Le `.env` local de Laravel utilise `DB_CONNECTION=mysql` et `DB_PORT=3306`.
+- Les données actives de JobConnect résident dans une copie persistante sous
+  `C:\ProgramData\JobConnect\MySQL8\Data`. Le dossier de données MySQL80 qui
+  existait auparavant n'a pas été remplacé.
 - La base de l'application est `jobconnect` ; la base séparée des tests est
   `jobconnect_test`.
 - Les migrations et les seeders ont été exécutés sur MySQL 8.
-- L'instance MariaDB temporaire utilisée auparavant a été arrêtée ; elle n'est
-  pas utilisée par l'application.
+- Le service de base de données XAMPP (MariaDB) est arrêté et son démarrage
+  automatique a été désactivé. XAMPP n'est pas utilisé par l'application.
 - Le fichier `.env` local contient les paramètres de connexion, mais reste
   ignoré par Git. Aucun mot de passe local n'est inclus dans ce rapport.
-
-L'instance locale MySQL 8 était démarrée dans l'environnement de travail. Son
-port et son processus peuvent ne pas être conservés après un redémarrage de la
-machine ; le service Windows `MySQL80` n'était pas celui utilisé pour les tests.
+- Des sauvegardes locales hors du dépôt conservent une copie complète des
+  données XAMPP, un export SQL de toutes les bases MySQL 8 et l'ancienne
+  configuration du service.
 
 ## Comptes et parcours testés
 
@@ -60,8 +64,9 @@ Les tests vérifient notamment :
 - l'accès au CV privé uniquement par son propriétaire ;
 - le refus d'une inscription publique avec le rôle administrateur.
 
-**Résultat enregistré : 11 tests réussis, 64 assertions**, exécutés avec la
-base `jobconnect_test` sur MySQL 8.
+**Résultat revérifié après le passage au port 3306 : 11 tests réussis,
+64 assertions**, exécutés avec la base `jobconnect_test` sur MySQL 8.
+Les pages d'accueil et des offres renvoient également HTTP 200.
 
 Les contrôles précédemment exécutés ont également confirmé la syntaxe des
 fichiers PHP (`php -l`) et la validité de `composer.json`
@@ -74,8 +79,9 @@ fichiers PHP (`php -l`) et la validité de `composer.json`
   MySQL Community Server 8.0+ comme prérequis, sans proposer MariaDB.
 - Le commit `f1cb64c` contient l'application Laravel exécutable.
 - Le commit `9fb9e89` met à jour la documentation pour MySQL 8.
-- La branche locale `main` a été vérifiée identique à `origin/main` après la
-  publication du commit `9fb9e89`.
+- Le commit `a47a6ba` ajoute ce rapport des travaux.
+- La configuration du service Windows et le `.env` local ne sont pas publiés
+  dans le dépôt ; le `.env` est ignoré par Git.
 
 Pour les commandes d'installation, de migration, de lancement et de tests,
 consultez le [README principal](./README.md).
