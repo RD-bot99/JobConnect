@@ -30,6 +30,9 @@ class DemoAccountsTest extends TestCase
             ['karim@jobconnect.ma', 'demo1234', 'candidate.dashboard'],
             ['rh@atlas.ma', 'demo1234', 'recruiter.dashboard'],
             ['jobs@medina.ma', 'demo1234', 'recruiter.dashboard'],
+            ['rh@netflix.ma', 'demo1234', 'recruiter.dashboard'],
+            ['rh@spotify.ma', 'demo1234', 'recruiter.dashboard'],
+            ['rh@paypal.ma', 'demo1234', 'recruiter.dashboard'],
             ['admin@jobconnect.ma', 'test-only-admin-password', 'admin.dashboard'],
         ];
 
@@ -91,6 +94,82 @@ class DemoAccountsTest extends TestCase
         $this->get(route('jobs.index'))
             ->assertOk()
             ->assertSee('Développeur web junior');
+    }
+
+    public function test_branded_offers_are_idempotent_and_available_on_public_pages(): void
+    {
+        $this->seed(\Database\Seeders\BrandedCompanySeeder::class);
+
+        $offers = [
+            ['rh@netflix.ma', 'Netflix', 'NETFLIX', 'Développeur Full Stack', '18 000 MAD/mois'],
+            ['rh@spotify.ma', 'Spotify', 'SPOTIFY', 'Développeur Web', '15 000 MAD/mois'],
+            ['rh@paypal.ma', 'PayPal', 'PAYPAL', 'Ingénieur logiciel – Paiements', '20 000 MAD/mois'],
+        ];
+
+        $listing = $this->get(route('jobs.index'))->assertOk();
+
+        foreach ($offers as [$email, $companyName, $brandLabel, $title, $salary]) {
+            $recruiter = User::where('email', $email)->firstOrFail();
+            $company = $recruiter->companyProfile()->firstOrFail();
+            $job = Job::where('company_profile_id', $company->id)
+                ->where('title', $title)
+                ->firstOrFail();
+
+            $this->assertSame(User::ROLE_RECRUITER, $recruiter->role);
+            $this->assertSame($companyName, $company->company_name);
+            $this->assertSame(Job::STATUS_PUBLISHED, $job->status);
+            $this->assertSame('CDI', $job->contract_type);
+            $this->assertSame($salary, $job->salary);
+            $listing->assertSee($brandLabel)->assertSee($title);
+
+            $this->get(route('jobs.show', $job))
+                ->assertOk()
+                ->assertSee($companyName)
+                ->assertSee($title)
+                ->assertSee($salary);
+        }
+
+        $this->assertDatabaseCount('company_profiles', 5);
+        $this->assertDatabaseCount('jobs', 8);
+    }
+
+    public function test_branded_recruiters_can_only_manage_their_own_offers(): void
+    {
+        $netflixRecruiter = User::where('email', 'rh@netflix.ma')->firstOrFail();
+        $spotifyJob = Job::whereHas('companyProfile', function ($query): void {
+            $query->whereHas('user', fn ($userQuery) => $userQuery->where('email', 'rh@spotify.ma'));
+        })->firstOrFail();
+
+        $this->actingAs($netflixRecruiter)
+            ->get(route('recruiter.jobs.index'))
+            ->assertOk()
+            ->assertSee('Développeur Full Stack')
+            ->assertDontSee('Développeur Web');
+
+        $this->get(route('recruiter.jobs.edit', $spotifyJob))
+            ->assertForbidden();
+    }
+
+    public function test_candidate_can_apply_to_a_branded_offer(): void
+    {
+        $candidate = User::where('email', 'yasmine@jobconnect.ma')->firstOrFail();
+        $netflixJob = Job::where('title', 'Développeur Full Stack')->firstOrFail();
+
+        $this->actingAs($candidate)
+            ->post(route('candidate.applications.store', $netflixJob), [
+                'cv' => UploadedFile::fake()->createWithContent(
+                    'cv.pdf',
+                    "%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF\n"
+                ),
+                'motivation' => 'Je souhaite contribuer à vos expériences web.',
+            ])
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('applications', [
+            'job_id' => $netflixJob->id,
+            'candidate_profile_id' => $candidate->candidateProfile->id,
+            'status' => Application::STATUS_PENDING,
+        ]);
     }
 
     public function test_candidate_can_upload_a_pdf_and_duplicate_applications_are_blocked(): void

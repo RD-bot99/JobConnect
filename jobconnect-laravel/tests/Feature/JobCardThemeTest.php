@@ -17,6 +17,11 @@ class JobCardThemeTest extends TestCase
         $this->assertSame('soundwave', $spotify['motif']);
         $this->assertSame('network', $paypal['motif']);
         $this->assertSame('NETFLIX', $netflix['label']);
+        $this->assertSame('#E50914', $netflix['start']);
+        $this->assertSame('#141414', $netflix['end']);
+        $this->assertSame('#1DB954', $spotify['start']);
+        $this->assertSame('#121212', $spotify['end']);
+        $this->assertSame('#003087', $paypal['start']);
         $this->assertNotSame($netflix['start'], $spotify['start']);
         $this->assertNotSame($spotify['start'], $paypal['start']);
     }

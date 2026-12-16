@@ -50,6 +50,9 @@ Les comptes candidat et recruteur utilisent `demo1234` dans la base locale :
 | Candidat suspendu | `omar@jobconnect.ma` |
 | Recruteur | `rh@atlas.ma` |
 | Recruteur | `jobs@medina.ma` |
+| Recruteur Netflix | `rh@netflix.ma` |
+| Recruteur Spotify | `rh@spotify.ma` |
+| Recruteur PayPal | `rh@paypal.ma` |
 | Administrateur | `admin@jobconnect.ma` (mot de passe défini par `ADMIN_PASSWORD`) |
 
 Ces comptes sont réservés aux démonstrations locales ; ne les utilisez pas en
