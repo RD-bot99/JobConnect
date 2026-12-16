@@ -1,28 +1,46 @@
-Les étapes 6 à 8 sont terminées. Les changements restent **locaux, non commités et non poussés**.
+Les étapes précédentes sont terminées et les tests automatisés affichent 35 tests réussis et 251 assertions.
 
-### Modifications
-- Réécriture du [guide de migration](laravel-port/README_MIGRATION.md) : Laravel 13, PHP 8.3+, MySQL 8, et consignes sans suppression ni réinitialisation de base.
-- Retrait des mots de passe de démonstration codés en dur. Les seeders Laravel exigent maintenant `DEMO_ACCOUNT_PASSWORD` dans le `.env` local; les tests génèrent leurs mots de passe au démarrage.
-- Ajout des tests manquants pour les filtres publics, les candidatures sans message, le filtrage admin et la gestion du cycle de vie des offres.
-- La fiche utilisateur admin et les adaptations mobiles des tableaux sont aussi incluses dans les changements précédents.
+Je veux maintenant effectuer une dernière vérification avant tout commit ou push.
 
-### Validation des 12 scénarios
+IMPORTANT : ne committe rien et ne pousse rien sur GitHub.
 
-| # | Scénario | État / résultat | Test et fichiers concernés |
-|---|---|---|---|
-| 1 | Inscription candidat et création du profil | Fonctionnel | [ProfileManagementTest.php](jobconnect-laravel/tests/Feature/ProfileManagementTest.php) |
-| 2 | Inscription recruteur et création du profil entreprise | Fonctionnel | [ProfileManagementTest.php](jobconnect-laravel/tests/Feature/ProfileManagementTest.php) |
-| 3 | Consultation, modification et restrictions des profils | Fonctionnel | [ProfileManagementTest.php](jobconnect-laravel/tests/Feature/ProfileManagementTest.php) |
-| 4 | Connexion par rôle, compte suspendu, accès invité et refus d’inscription admin | Fonctionnel | [DemoAccountsTest.php](jobconnect-laravel/tests/Feature/DemoAccountsTest.php) |
-| 5 | Offres publiques, offre fermée exclue et filtres titre/ville/contrat | Fonctionnel | [DemoAccountsTest.php](jobconnect-laravel/tests/Feature/DemoAccountsTest.php) |
-| 6 | Candidature avec PDF et message facultatif | Fonctionnel | [ApplicationWorkflowTest.php](jobconnect-laravel/tests/Feature/ApplicationWorkflowTest.php) |
-| 7 | Rejet des fichiers invalides/surdimensionnés et des doublons | Fonctionnel | [ApplicationWorkflowTest.php](jobconnect-laravel/tests/Feature/ApplicationWorkflowTest.php), [DemoAccountsTest.php](jobconnect-laravel/tests/Feature/DemoAccountsTest.php) |
-| 8 | Refus de postuler à une offre fermée ou expirée | Fonctionnel | [ApplicationWorkflowTest.php](jobconnect-laravel/tests/Feature/ApplicationWorkflowTest.php) |
-| 9 | Confidentialité des candidatures et téléchargement autorisé des CV | Fonctionnel | [ApplicationWorkflowTest.php](jobconnect-laravel/tests/Feature/ApplicationWorkflowTest.php) |
-| 10 | Propriété des offres et candidatures côté recruteur | Fonctionnel | [DemoAccountsTest.php](jobconnect-laravel/tests/Feature/DemoAccountsTest.php), [ApplicationController.php](jobconnect-laravel/app/Http/Controllers/Recruiter/ApplicationController.php) |
-| 11 | Détails, filtre, suspension et réactivation des utilisateurs admin | Fonctionnel | [AdminUserManagementTest.php](jobconnect-laravel/tests/Feature/AdminUserManagementTest.php), [show.blade.php](jobconnect-laravel/resources/views/admin/users/show.blade.php) |
-| 12 | Filtrage et modération admin des offres; libellés mobiles | Fonctionnel en automatisé; contrôle visuel mobile restant | [AdminJobManagementTest.php](jobconnect-laravel/tests/Feature/AdminJobManagementTest.php), [app.css](jobconnect-laravel/public/css/app.css) |
+### 1. Vérification responsive
+- Ouvre l'espace administrateur.
+- Teste les tableaux à 375 px, 768 px et 1024 px.
+- Vérifie les filtres, boutons, colonnes, liens et fiches utilisateur.
+- Corrige les problèmes d'affichage réellement constatés.
+- Vérifie également les pages candidat et recruteur sur mobile.
 
-**Automatisé :** `php artisan test` — **35 tests, 251 assertions réussis**, configurés sur `jobconnect_test`. Aucune migration, réinitialisation ni opération de seeding n’a été exécutée sur `jobconnect`.
+### 2. Vérification fonctionnelle manuelle
+Vérifie les parcours suivants :
+- Visiteur : consultation, recherche et détail d'une offre.
+- Candidat : connexion, modification du profil, candidature et suivi.
+- Recruteur : connexion, gestion de ses offres et candidatures.
+- Administrateur : gestion des utilisateurs et des offres.
 
-**Navigateur :** la page [des offres](http://127.0.0.1:8000/offres) est ouverte; les 7 offres publiées et le détail PayPal ont été vérifiés. Je n’ai pas validé visuellement le tableau admin à une largeur mobile. Le dépôt ne contient pas de document séparé énumérant les 12 scénarios : ce tableau reprend les exigences du prompt.
+Vérifie également les accès interdits entre les rôles.
+
+### 3. Vérification Git et sécurité
+- Examine `git status`.
+- Examine le diff complet des modifications.
+- Vérifie qu'aucun `.env`, mot de passe, CV ou fichier privé ne sera ajouté au commit.
+- Vérifie que les changements ne suppriment pas de fonctionnalités existantes.
+- Confirme que les modifications sont toujours locales.
+
+### 4. Tests finaux
+Exécute les tests sur `jobconnect_test` uniquement.
+Confirme le nombre exact de tests et d'assertions.
+Ne touche jamais à la base principale `jobconnect`.
+
+### 5. Rapport final
+Présente :
+- Les vérifications réalisées.
+- Les problèmes détectés et corrigés.
+- Les problèmes restant à résoudre.
+- Le résultat des tests.
+- La liste des fichiers modifiés.
+- Ton avis sur la conformité au cahier des charges.
+
+Ne réalise aucun commit, aucun push et aucune opération destructive.
+
+Attends ma validation avant toute publication sur GitHub.
