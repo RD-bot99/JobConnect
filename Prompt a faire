@@ -239,3 +239,12 @@ Fournis-nous :
 7. Une checklist finale avant l'enregistrement.
 
 **OBJECTIF : réaliser une vidéo académique de 2 minutes maximum qui prouve clairement que JobConnect respecte son cahier des charges, sa conception MCD/MLD et ses fonctionnalités réellement développées.**
+
+J’ai constaté la nouvelle version du fichier sur GitHub, dans le commit [`a96bbf1`](https://github.com/RD-bot99/JobConnect/commit/a96bbf1). Elle demande maintenant de préparer le storyboard et le texte d’une vidéo académique de deux minutes — pas de modifier les offres. Je n’ai appliqué aucun changement. La branche locale est en retard d’un commit.
+
+**Mon avis :** le prompt est bien structuré et insiste à juste titre sur les preuves réelles, la sécurité et le respect du chronométrage. Mais il y a deux points importants à régler avant de faire la vidéo :
+
+- Je n’ai trouvé aucun document ou schéma MCD/MLD dans le dépôt. Il faudra fournir les vrais schémas ou baser la présentation sur des documents validés, sans en inventer.
+- Le prompt mentionne `COMPETENCE`, `skills` et les tables pivot `candidate_skill` / `job_skill`. Or, la base actuelle ne contient pas ces tables : les compétences du candidat sont stockées dans un champ texte de `candidate_profiles`. À l’inverse, la contrainte d’unicité des candidatures est bien présente dans la migration `applications`.
+
+Le socle technique annoncé semble cohérent avec le projet (`composer.json`). En revanche, montrer en détail les espaces visiteur, candidat, recruteur, administrateur, la conception et la sécurité en moins de deux minutes risque d’être trop chargé. Il faudra privilégier quelques démonstrations rapides et représentatives, et présenter les tables de compétences comme **non implémentées**.
