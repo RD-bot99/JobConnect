@@ -345,6 +345,8 @@ h3 { font-size: 21px; margin-bottom: 10px; }
   .main-nav { gap: 0; }
   .main-nav a { font-size: 13px; padding-inline: 10px; }
   .hero { gap: 25px; grid-template-columns: 1fr 1fr; }
+  .hero-visual { overflow: hidden; }
+  .hero-card { left: 4%; width: min(315px, 92%); }
   .home-search { grid-template-columns: 1fr; }
   .search-panel { grid-template-columns: 1fr 1fr; }
   .search-panel .button { grid-column: 2; }
@@ -418,6 +420,17 @@ h3 { font-size: 21px; margin-bottom: 10px; }
 .hidden { display: none !important; }
 .inline-form { display: inline-flex; margin: 0; }
 .table-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 700px) {
+  .admin-table { overflow: visible; padding: 8px 14px; }
+  .admin-table .table-head { display: none; }
+  .admin-table .table-row { align-items: stretch; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; padding: 18px 4px; }
+  .admin-table .table-row > span[data-label]:not(.user-cell):not(.table-actions) { align-items: center; display: flex; justify-content: space-between; gap: 12px; }
+  .admin-table .table-row > span[data-label]:not(.user-cell):not(.table-actions)::before { color: var(--neutral-600); content: attr(data-label); flex: 0 0 auto; font-size: 11px; font-weight: 700; }
+  .admin-table .table-row > .user-cell { grid-template-columns: auto minmax(0, 1fr); }
+  .admin-table .table-row > .user-cell::before { color: var(--neutral-600); content: attr(data-label); font-size: 11px; font-weight: 700; grid-column: 1 / -1; }
+  .admin-table .table-row > .table-actions { align-items: flex-start; flex-direction: column; }
+  .admin-table .table-row > .table-actions::before { color: var(--neutral-600); content: attr(data-label); font-size: 11px; font-weight: 700; }
+}
 .field-error { color: var(--red-600); display: block; font-size: 12px; font-weight: 600; margin-top: 4px; }
 .alert-banner { border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; margin-bottom: 24px; padding: 14px 18px; }
 .alert-banner.alert-success { background: var(--green-100); color: var(--green-600); }

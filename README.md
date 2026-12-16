@@ -17,23 +17,34 @@ Depuis la racine du dépôt, dans PowerShell :
 ```powershell
 Set-Location .\jobconnect-laravel
 composer install
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
 Configurez `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` et `DB_PASSWORD`
-dans `.env` pour votre serveur MySQL. Définissez aussi `ADMIN_PASSWORD` avant
-le seeding ; le fichier `.env` est ignoré par Git et ne doit pas être publié.
+dans `.env` pour votre serveur MySQL. Définissez aussi `ADMIN_PASSWORD` et
+`DEMO_ACCOUNT_PASSWORD` dans ce fichier local avant le seeding. `.env` est
+ignoré par Git : ne publiez ni ses valeurs ni des mots de passe.
 
 Créez la base de l’application et celle, séparée, réservée aux tests :
 
 ```sql
-CREATE DATABASE jobconnect CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE DATABASE jobconnect_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS jobconnect CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS jobconnect_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 ```powershell
-php artisan key:generate
-php artisan migrate --seed
+php artisan migrate:status
+```
+
+Pour une nouvelle installation locale uniquement, générez `APP_KEY` si la
+variable est vide, puis examinez et appliquez les migrations en attente.
+Sauvegardez toute base contenant déjà des données avant d'appliquer des
+migrations. Lancez les seeders uniquement si vous souhaitez créer ou
+réinitialiser les comptes de démonstration locaux.
+
+```powershell
+php artisan migrate
+php artisan db:seed
 php artisan serve
 ```
 
@@ -41,7 +52,9 @@ Ouvrez <http://127.0.0.1:8000>.
 
 ## Comptes de démonstration
 
-Les comptes candidat et recruteur utilisent `demo1234` dans la base locale :
+Les seeders créent ces comptes uniquement en local et dans les tests. Leur mot
+de passe est configuré par `DEMO_ACCOUNT_PASSWORD` dans le `.env` local et
+n’est pas publié dans le dépôt.
 
 | Rôle | Adresse e-mail |
 |---|---|
@@ -66,5 +79,5 @@ php artisan test
 ```
 
 La suite utilise `jobconnect_test` et reprend les paramètres MySQL de `.env`.
-Pour le guide de migration détaillé et la liste des scénarios, consultez
+Pour le guide d’exploitation et de migration sécurisé, consultez
 [`laravel-port/README_MIGRATION.md`](./laravel-port/README_MIGRATION.md).

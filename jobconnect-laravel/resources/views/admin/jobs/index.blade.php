@@ -38,19 +38,19 @@
           $companyInitial = mb_strtoupper(mb_substr($companyName, 0, 1));
         @endphp
         <div class="table-row">
-          <span class="user-cell">
+          <span class="user-cell" data-label="Offre">
             <span class="company-bubble small blue">{{ $companyInitial }}</span>
             <strong>{{ $job->title }}</strong>
             <small>{{ $job->city }} · {{ $job->contract_type }}</small>
           </span>
 
-          <span>{{ $companyName }}</span>
+          <span data-label="Entreprise">{{ $companyName }}</span>
 
-          <span>
+          <span data-label="Statut">
             <x-status-badge :status="$job->status" />
           </span>
 
-          <span class="table-actions">
+          <span class="table-actions" data-label="Actions">
             <form method="POST" action="{{ route('admin.jobs.toggle-status', $job) }}" class="inline-form">
               @csrf
               @method('PATCH')

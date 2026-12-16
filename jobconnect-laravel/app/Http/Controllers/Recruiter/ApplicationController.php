@@ -74,6 +74,8 @@ class ApplicationController extends Controller
 
     public function accept(Application $application): RedirectResponse
     {
+        Gate::authorize('view', $application);
+
         if (! $application->isPending()) {
             return back()->with('error', 'Cette candidature a déjà reçu une décision définitive.');
         }
@@ -87,6 +89,8 @@ class ApplicationController extends Controller
 
     public function reject(Application $application): RedirectResponse
     {
+        Gate::authorize('view', $application);
+
         if (! $application->isPending()) {
             return back()->with('error', 'Cette candidature a déjà reçu une décision définitive.');
         }

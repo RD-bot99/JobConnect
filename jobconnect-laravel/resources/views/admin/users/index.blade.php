@@ -37,19 +37,22 @@
 
       @forelse ($users as $account)
         <div class="table-row">
-          <span class="user-cell">
+          <span class="user-cell" data-label="Utilisateur">
             <span class="avatar small">{{ $account->initials() }}</span>
             <strong>{{ $account->name }}</strong>
             <small>{{ $account->email }}</small>
           </span>
 
-          <span>{{ $account->roleLabel() }}</span>
+          <span data-label="Rôle">{{ $account->roleLabel() }}</span>
 
-          <span>
+          <span data-label="Compte">
             <x-status-badge :status="$account->is_active ? 'active' : 'suspended'" />
           </span>
 
-          <span class="table-actions">
+          <span class="table-actions" data-label="Actions">
+            <a class="button button-outline button-small" href="{{ route('admin.users.show', $account) }}">
+              Détails
+            </a>
             @if ($account->isAdmin())
               <em>Protégé</em>
             @else

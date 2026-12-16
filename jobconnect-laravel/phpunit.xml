@@ -28,7 +28,6 @@
         <env name="DB_DATABASE" value="jobconnect_test"/>
         <env name="ADMIN_NAME" value="Test Admin"/>
         <env name="ADMIN_EMAIL" value="admin@jobconnect.ma"/>
-        <env name="ADMIN_PASSWORD" value="test-only-admin-password"/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>

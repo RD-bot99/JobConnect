@@ -7,6 +7,7 @@ use App\Models\Job;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use RuntimeException;
 
 class BrandedCompanySeeder extends Seeder
 {
@@ -15,6 +16,14 @@ class BrandedCompanySeeder extends Seeder
         if (! app()->environment(['local', 'testing'])) {
             return;
         }
+
+        $plainTextPassword = env('DEMO_ACCOUNT_PASSWORD');
+
+        if (! is_string($plainTextPassword) || $plainTextPassword === '') {
+            throw new RuntimeException('Set DEMO_ACCOUNT_PASSWORD before seeding demo accounts.');
+        }
+
+        $demoPassword = Hash::make($plainTextPassword);
 
         $companies = [
             [
@@ -60,7 +69,7 @@ class BrandedCompanySeeder extends Seeder
                 ['email' => $company['email']],
                 [
                     'name' => $company['name'],
-                    'password' => Hash::make('demo1234'),
+                    'password' => $demoPassword,
                     'role' => User::ROLE_RECRUITER,
                     'is_active' => true,
                 ]

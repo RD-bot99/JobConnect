@@ -95,6 +95,7 @@ Route::prefix('admin')
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
         Route::get('/utilisateurs', [AdminUserController::class, 'index'])->name('users.index');
+        Route::get('/utilisateurs/{user}', [AdminUserController::class, 'show'])->name('users.show');
         Route::patch('/utilisateurs/{user}/statut', [AdminUserController::class, 'toggleStatus'])->name('users.toggle');
 
         Route::get('/offres', [AdminJobController::class, 'index'])->name('jobs.index');

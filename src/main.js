@@ -5,11 +5,11 @@ const SESSION_KEY = 'jobconnect-demo-session';
 
 const seedState = {
   users: [
-    { id: 1, name: 'Yasmine Benali', email: 'yasmine@jobconnect.ma', password: 'demo1234', role: 'candidate', active: true },
-    { id: 2, name: 'Atlas Digital', email: 'rh@atlas.ma', password: 'demo1234', role: 'recruiter', active: true },
-    { id: 3, name: 'Admin JobConnect', email: 'admin@jobconnect.ma', password: 'admin1234', role: 'admin', active: true },
-    { id: 4, name: 'Omar Tahiri', email: 'omar@jobconnect.ma', password: 'demo1234', role: 'candidate', active: false },
-    { id: 5, name: 'Médina Studio', email: 'jobs@medina.ma', password: 'demo1234', role: 'recruiter', active: true }
+    { id: 1, name: 'Yasmine Benali', email: 'yasmine@jobconnect.ma', role: 'candidate', active: true },
+    { id: 2, name: 'Atlas Digital', email: 'rh@atlas.ma', role: 'recruiter', active: true },
+    { id: 3, name: 'Admin JobConnect', email: 'admin@jobconnect.ma', role: 'admin', active: true },
+    { id: 4, name: 'Omar Tahiri', email: 'omar@jobconnect.ma', role: 'candidate', active: false },
+    { id: 5, name: 'Médina Studio', email: 'jobs@medina.ma', role: 'recruiter', active: true }
   ],
   profiles: {
     1: { phone: '+212 6 12 34 56 78', city: 'Marrakech', title: 'Développeuse web junior', skills: 'Laravel, JavaScript, Figma', bio: 'Je transforme des idées utiles en expériences web simples et accessibles.' },

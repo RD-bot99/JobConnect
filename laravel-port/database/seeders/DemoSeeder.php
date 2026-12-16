@@ -10,6 +10,7 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use RuntimeException;
 
 class DemoSeeder extends Seeder
 {
@@ -19,7 +20,13 @@ class DemoSeeder extends Seeder
             return;
         }
 
-        $demoPassword = Hash::make('demo1234');
+        $plainTextPassword = env('DEMO_ACCOUNT_PASSWORD');
+
+        if (! is_string($plainTextPassword) || $plainTextPassword === '') {
+            throw new RuntimeException('Set DEMO_ACCOUNT_PASSWORD before seeding demo accounts.');
+        }
+
+        $demoPassword = Hash::make($plainTextPassword);
 
         // 1. Candidats (actifs et un compte suspendu pour tester le blocage)
         $yasmine = User::updateOrCreate(

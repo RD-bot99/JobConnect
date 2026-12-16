@@ -57,9 +57,8 @@ changements ont été publiés sur GitHub.
 ## Comptes et parcours testés
 
 Les comptes candidats et recruteurs de démonstration sont ceux indiqués dans
-le [README](./README.md) ; leur mot de passe local de démonstration est
-`demo1234`. Le mot de passe administrateur est fourni séparément par la
-configuration locale `ADMIN_PASSWORD`.
+le [README](./README.md). Leurs mots de passe et celui de l'administrateur sont
+configurés uniquement dans le `.env` local, ignoré par Git.
 
 Les tests vérifient notamment :
 

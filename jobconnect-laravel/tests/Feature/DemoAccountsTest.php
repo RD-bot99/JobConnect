@@ -25,15 +25,16 @@ class DemoAccountsTest extends TestCase
 
     public function test_demo_accounts_can_sign_in_to_their_role_dashboards(): void
     {
+        $demoPassword = env('DEMO_ACCOUNT_PASSWORD');
         $accounts = [
-            ['yasmine@jobconnect.ma', 'demo1234', 'candidate.dashboard'],
-            ['karim@jobconnect.ma', 'demo1234', 'candidate.dashboard'],
-            ['rh@atlas.ma', 'demo1234', 'recruiter.dashboard'],
-            ['jobs@medina.ma', 'demo1234', 'recruiter.dashboard'],
-            ['rh@netflix.ma', 'demo1234', 'recruiter.dashboard'],
-            ['rh@spotify.ma', 'demo1234', 'recruiter.dashboard'],
-            ['rh@paypal.ma', 'demo1234', 'recruiter.dashboard'],
-            ['admin@jobconnect.ma', 'test-only-admin-password', 'admin.dashboard'],
+            ['yasmine@jobconnect.ma', $demoPassword, 'candidate.dashboard'],
+            ['karim@jobconnect.ma', $demoPassword, 'candidate.dashboard'],
+            ['rh@atlas.ma', $demoPassword, 'recruiter.dashboard'],
+            ['jobs@medina.ma', $demoPassword, 'recruiter.dashboard'],
+            ['rh@netflix.ma', $demoPassword, 'recruiter.dashboard'],
+            ['rh@spotify.ma', $demoPassword, 'recruiter.dashboard'],
+            ['rh@paypal.ma', $demoPassword, 'recruiter.dashboard'],
+            ['admin@jobconnect.ma', env('ADMIN_PASSWORD'), 'admin.dashboard'],
         ];
 
         foreach ($accounts as [$email, $password, $dashboard]) {
@@ -52,7 +53,7 @@ class DemoAccountsTest extends TestCase
         $this->from(route('login'))
             ->post(route('login.store'), [
                 'email' => 'omar@jobconnect.ma',
-                'password' => 'demo1234',
+                'password' => env('DEMO_ACCOUNT_PASSWORD'),
             ])
             ->assertRedirect(route('login'))
             ->assertSessionHas('error');
@@ -94,6 +95,24 @@ class DemoAccountsTest extends TestCase
         $this->get(route('jobs.index'))
             ->assertOk()
             ->assertSee('Développeur web junior');
+    }
+
+    public function test_public_job_listing_excludes_closed_offers_and_supports_filters(): void
+    {
+        $this->get(route('jobs.index'))
+            ->assertOk()
+            ->assertSee('7 offres disponibles')
+            ->assertDontSee('Assistant RH');
+
+        $this->get(route('jobs.index', ['query' => 'Développeur Web']))
+            ->assertOk()
+            ->assertSee('Développeur Web')
+            ->assertDontSee('Ingénieur logiciel – Paiements');
+
+        $this->get(route('jobs.index', ['city' => 'Rabat', 'contract' => 'CDI']))
+            ->assertOk()
+            ->assertSee('Développeur Web')
+            ->assertDontSee('Ingénieur logiciel – Paiements');
     }
 
     public function test_branded_offers_are_idempotent_and_available_on_public_pages(): void
@@ -148,6 +167,46 @@ class DemoAccountsTest extends TestCase
 
         $this->get(route('recruiter.jobs.edit', $spotifyJob))
             ->assertForbidden();
+    }
+
+    public function test_recruiter_can_manage_their_own_offer_lifecycle(): void
+    {
+        $recruiter = User::where('email', 'rh@atlas.ma')->firstOrFail();
+        $jobData = [
+            'title' => 'Offre de test',
+            'city' => 'Rabat',
+            'contract_type' => 'CDI',
+            'salary' => '12 000 MAD',
+            'description' => 'Description de l’offre de test.',
+            'requirements' => 'Expérience confirmée.',
+            'publication_date' => now()->toDateString(),
+            'deadline' => now()->addDays(30)->toDateString(),
+        ];
+
+        $this->actingAs($recruiter)
+            ->post(route('recruiter.jobs.store'), $jobData)
+            ->assertRedirect(route('recruiter.jobs.index'));
+
+        $job = Job::where('title', 'Offre de test')->firstOrFail();
+        $this->assertSame(Job::STATUS_PUBLISHED, $job->status);
+
+        $this->put(route('recruiter.jobs.update', $job), [
+            ...$jobData,
+            'title' => 'Offre de test mise à jour',
+        ])->assertRedirect(route('recruiter.jobs.index'));
+
+        $job->refresh();
+        $this->assertSame('Offre de test mise à jour', $job->title);
+
+        $this->patch(route('recruiter.jobs.close', $job))->assertRedirect();
+        $this->assertSame(Job::STATUS_CLOSED, $job->fresh()->status);
+
+        $this->patch(route('recruiter.jobs.reopen', $job))->assertRedirect();
+        $this->assertSame(Job::STATUS_PUBLISHED, $job->fresh()->status);
+
+        $this->delete(route('recruiter.jobs.destroy', $job))
+            ->assertRedirect(route('recruiter.jobs.index'));
+        $this->assertSoftDeleted('jobs', ['id' => $job->id]);
     }
 
     public function test_candidate_can_apply_to_a_branded_offer(): void
@@ -261,13 +320,15 @@ class DemoAccountsTest extends TestCase
 
     public function test_public_registration_rejects_the_admin_role(): void
     {
+        $password = bin2hex(random_bytes(16));
+
         $this->from(route('register'))
             ->post(route('register.store'), [
                 'name' => 'Attempted Admin',
                 'email' => 'attempted-admin@example.test',
                 'role' => 'admin',
-                'password' => 'local-password-123',
-                'password_confirmation' => 'local-password-123',
+                'password' => $password,
+                'password_confirmation' => $password,
             ])
             ->assertRedirect(route('register'))
             ->assertSessionHasErrors('role');

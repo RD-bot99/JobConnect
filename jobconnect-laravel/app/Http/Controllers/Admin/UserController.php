@@ -44,6 +44,15 @@ class UserController extends Controller
         ]);
     }
 
+    public function show(User $user): View
+    {
+        $user->load(['candidateProfile', 'companyProfile']);
+
+        return view('admin.users.show', [
+            'user' => $user,
+        ]);
+    }
+
     public function toggleStatus(Request $request, User $user): RedirectResponse
     {
         if ($user->isAdmin() || $user->id === $request->user()->id) {
