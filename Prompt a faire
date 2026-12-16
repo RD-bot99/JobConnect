@@ -1,83 +1,86 @@
-## NOUVELLE EXIGENCE — REFONTE VISUELLE DE TOUTES LES CARTES D'OFFRES
+# EXIGENCE PRIORITAIRE — VÉRITABLE REFONTE GRAPHIQUE PREMIUM DES CARTES D'OFFRES
 
-Je souhaite aller plus loin dans le design de JobConnect.
+Je ne souhaite absolument pas obtenir de simples cartes avec un dégradé de deux couleurs, du texte blanc et des coins arrondis.
 
-Je ne veux plus que les offres existantes conservent toutes le même style pastel classique.
+Je veux un véritable travail de direction artistique et de design UI/UX professionnel.
 
-Je souhaite transformer l'ensemble des cartes d'offres en cartes Premium modernes, avec un design inspiré de Netflix et Spotify.
+Inspire-toi des interfaces SaaS Premium modernes, du Glassmorphism sophistiqué, des interfaces cinématographiques et des dashboards haut de gamme.
 
-### 1. Refonte de toutes les offres existantes
+## 1. Structure visuelle des cartes
 
-- Examiner toutes les entreprises et toutes les offres déjà enregistrées dans MySQL.
-- Identifier l'entreprise associée à chaque offre.
-- Donner à chaque entreprise une identité visuelle distincte.
-- Utiliser des dégradés de couleurs élégants et modernes.
-- Utiliser des effets lumineux discrets.
-- Ajouter des effets de survol avec une légère élévation.
-- Conserver les coins arrondis et une excellente lisibilité.
-- Utiliser du texte blanc ou une couleur claire adaptée au fond.
-- Afficher clairement le nom de l'entreprise, le poste, la ville, le contrat et le salaire lorsque ces informations existent.
+Chaque carte doit présenter une composition graphique travaillée :
 
-### 2. Identité visuelle personnalisée par entreprise
+- Un arrière-plan profond avec plusieurs niveaux de couleurs.
+- Des dégradés multicouches et des lumières diffuses.
+- Des effets de profondeur et de transparence subtils.
+- Une zone dédiée à l'identité visuelle de l'entreprise.
+- Le nom de l'entreprise clairement mis en valeur.
+- Un titre de poste avec une typographie forte et élégante.
+- Le salaire présenté comme un élément visuel important.
+- Des informations secondaires organisées avec des icônes discrètes.
+- Des badges élégants pour la ville et le contrat.
+- Un bouton « Voir l'offre » parfaitement intégré au design.
+- Des séparations et espacements équilibrés.
 
-Exemples de directions artistiques :
+## 2. Chaque entreprise possède son propre univers graphique
 
-- Netflix : rouge `#E50914` vers noir `#141414`.
-- Spotify : vert `#1DB954` vers noir `#121212`.
-- PayPal : bleu `#003087` vers noir ou bleu nuit.
-- Microsoft : bleu et violet.
-- Google : couleurs inspirées de son identité visuelle.
-- Amazon : bleu nuit et orange.
-- Autres entreprises : choisir une palette adaptée à leur identité.
+Ne te contente pas de remplacer une couleur par une autre.
 
-Ces exemples sont des inspirations. Il faut analyser les entreprises réellement présentes dans ma base avant de définir leurs couleurs.
+Netflix doit avoir une identité cinématographique sombre et spectaculaire.
 
-### 3. Chaque entreprise doit être visuellement différente
+Spotify doit avoir une identité musicale moderne avec des effets lumineux verts.
 
-C'est une exigence importante :
+PayPal doit avoir une identité fintech technologique avec des nuances de bleu.
 
-- Ne pas utiliser le même dégradé pour toutes les cartes.
-- Ne pas attribuer aléatoirement une couleur à chaque affichage.
-- Une entreprise doit conserver la même identité visuelle sur toutes ses offres.
-- Deux entreprises différentes doivent avoir des styles suffisamment distincts.
-- Les couleurs doivent rester harmonieuses et professionnelles.
-- Le design doit rester cohérent avec l'identité Soft UI Premium de JobConnect.
+Les autres entreprises doivent également posséder une palette et une composition adaptées à leur identité.
 
-### 4. Ajout d'une offre PayPal
+Chaque entreprise doit être reconnaissable immédiatement.
 
-Ajouter également une entreprise PayPal avec une offre de démonstration enregistrée réellement dans MySQL.
+## 3. Animations et interactions
 
-Design :
-- Bleu PayPal et noir.
-- Dégradé bleu vers bleu nuit/noir.
-- Effet lumineux bleu discret.
-- Nom PAYPAL visible.
-- Texte clair.
-- Coins arrondis et effet hover élégant.
+Ajouter des interactions professionnelles :
 
-Utiliser le système existant des comptes recruteurs, profils d'entreprise et offres.
+- Animation douce à l'apparition des cartes.
+- Effet de profondeur au survol.
+- Élévation légère.
+- Intensification subtile des lumières.
+- Transitions fluides.
+- Animations discrètes des éléments graphiques.
+- Effets hover sur les boutons.
 
-Ne pas inventer des informations professionnelles sans validation : demander les informations manquantes si elles ne sont pas définies.
+Respecter `prefers-reduced-motion`.
 
-### 5. Contraintes techniques
+## 4. Qualité graphique
 
-- Les offres existantes doivent conserver leurs informations et leurs relations.
-- Ne supprimer aucune offre.
-- Ne modifier aucune migration ni structure de base de données.
-- Ne pas créer de fausses cartes uniquement en HTML.
-- Utiliser les données réelles de MySQL.
-- Utiliser un système centralisé de personnalisation des couleurs par entreprise.
-- Éviter de dupliquer les règles CSS.
-- Conserver le responsive design.
-- Vérifier l'affichage sur ordinateur et mobile.
-- Préserver les fonctionnalités de recherche, de candidature et de gestion des offres.
+Je veux un résultat qui ressemble à une véritable plateforme SaaS Premium développée par une équipe professionnelle.
 
-### 6. Résultat attendu
+Éviter absolument :
+- Les cartes trop simples.
+- Les dégradés basiques sans profondeur.
+- Les designs répétitifs.
+- Les couleurs trop agressives.
+- Les effets lumineux excessifs.
+- Les informations mal alignées.
+- Les cartes trop chargées.
 
-Je veux une page d'offres qui ressemble à une plateforme de recrutement Premium moderne.
+## 5. Cohérence de toute la plateforme
 
-Chaque carte doit avoir sa propre personnalité visuelle, tout en appartenant au même système graphique.
+Toutes les cartes doivent appartenir au même système graphique Premium, mais chaque entreprise doit avoir sa propre personnalité.
 
-Le résultat doit être élégant, professionnel, spectaculaire et cohérent.
+Conserver une excellente lisibilité, une hiérarchie visuelle claire et une interface responsive sur ordinateur, tablette et mobile.
 
-Les cartes Netflix, Spotify, PayPal et toutes les autres entreprises doivent être intégrées dans le même système de design.
+## 6. Validation visuelle obligatoire
+
+Après l'intégration :
+
+1. Afficher toutes les offres sur la page publique.
+2. Vérifier que les cartes ont réellement des designs différents.
+3. Tester les effets hover.
+4. Tester les animations.
+5. Vérifier les détails des offres.
+6. Vérifier les affichages sur ordinateur et mobile.
+7. Corriger les problèmes visuels avant de déclarer le travail terminé.
+
+Ne considère pas le travail terminé simplement parce que le CSS fonctionne techniquement.
+
+**Je veux une véritable transformation visuelle Premium, pas une simple modification de couleurs.**
