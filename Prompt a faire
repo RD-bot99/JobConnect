@@ -1,91 +1,83 @@
-# JOBCONNECT — RAPPORT D'AUDIT
+## NOUVELLE EXIGENCE — REFONTE VISUELLE DE TOUTES LES CARTES D'OFFRES
 
-**Date : 16 décembre 2026**
-**Projet :** `RD-bot99/JobConnect`, branche `main`
-**Périmètre :** audit en lecture seule de l'application Laravel et de la base `jobconnect`.
+Je souhaite aller plus loin dans le design de JobConnect.
 
-## 1. Sauvegardes vérifiées
+Je ne veux plus que les offres existantes conservent toutes le même style pastel classique.
 
-Les sauvegardes ont été réalisées avant l'audit et leur contenu a été vérifié :
+Je souhaite transformer l'ensemble des cartes d'offres en cartes Premium modernes, avec un design inspiré de Netflix et Spotify.
 
-- Copie complète de l'application, incluant la cible de la jonction `vendor` : **10 569 fichiers**, **87 126 602 octets**.
-- Export SQL de `jobconnect` : **20 667 octets**, schéma et données présents.
-- Emplacement : `C:\Users\Auteur\Documents\JobConnect-audit-backup-20261216-2000\`.
+### 1. Refonte de toutes les offres existantes
 
-Aucune donnée applicative n'a été restaurée, supprimée ou modifiée pendant l'audit. Le dump contient des données de la base et doit rester privé.
+- Examiner toutes les entreprises et toutes les offres déjà enregistrées dans MySQL.
+- Identifier l'entreprise associée à chaque offre.
+- Donner à chaque entreprise une identité visuelle distincte.
+- Utiliser des dégradés de couleurs élégants et modernes.
+- Utiliser des effets lumineux discrets.
+- Ajouter des effets de survol avec une légère élévation.
+- Conserver les coins arrondis et une excellente lisibilité.
+- Utiliser du texte blanc ou une couleur claire adaptée au fond.
+- Afficher clairement le nom de l'entreprise, le poste, la ville, le contrat et le salaire lorsque ces informations existent.
 
-## 2. État observé
+### 2. Identité visuelle personnalisée par entreprise
 
-- Application Laravel 13, PHP requis `^8.3`, MySQL Community Server 8.
-- MySQL actif sur `127.0.0.1:3306` ; l'application Laravel est accessible à `http://127.0.0.1:8000`.
-- Le port indiqué comme `3307` dans l'ancien contenu de ce fichier ne correspond pas à la configuration vérifiée : l'environnement et `.env.example` utilisent `3306`.
-- L'application utilise Blade et les fichiers CSS/JavaScript servis depuis `public/`. `php artisan serve` démarre l'application ; Vite n'est pas nécessaire pour son fonctionnement.
-- Base examinée : **6 utilisateurs** (2 candidats actifs, 1 candidat suspendu, 2 recruteurs, 1 administrateur), **5 offres** (4 publiées, 1 fermée) et **5 candidatures** (3 en attente, 1 acceptée, 1 refusée).
-- Aucune entreprise, offre ou donnée Netflix/Spotify n'a été trouvée dans la base ou dans le seeder de démonstration.
+Exemples de directions artistiques :
 
-## 3. Déjà présent et fonctionnel selon le code et l'état vérifiés
+- Netflix : rouge `#E50914` vers noir `#141414`.
+- Spotify : vert `#1DB954` vers noir `#121212`.
+- PayPal : bleu `#003087` vers noir ou bleu nuit.
+- Microsoft : bleu et violet.
+- Google : couleurs inspirées de son identité visuelle.
+- Amazon : bleu nuit et orange.
+- Autres entreprises : choisir une palette adaptée à leur identité.
 
-### Authentification et rôles
+Ces exemples sont des inspirations. Il faut analyser les entreprises réellement présentes dans ma base avant de définir leurs couleurs.
 
-- Inscription candidat/recruteur ; l'inscription publique ne permet pas de choisir le rôle administrateur.
-- Connexion, déconnexion, hachage des mots de passe et contrôle des comptes suspendus.
-- Routes organisées et protégées par rôles/middleware.
-- Les formulaires examinés incluent la protection CSRF.
+### 3. Chaque entreprise doit être visuellement différente
 
-### Candidat, recruteur et offres
+C'est une exigence importante :
 
-- Profils candidat et entreprise, recherche et filtres d'offres, espaces candidat et recruteur.
-- Création, modification, fermeture, réouverture et suppression logique des offres.
-- Candidatures avec message facultatif, statuts `pending`, `accepted`, `rejected` et contrainte unique empêchant une candidature en double pour une même offre.
-- Les offres fermées/expirées ne peuvent pas recevoir de nouvelle candidature.
-- Les recruteurs gèrent leurs offres et candidatures selon les contrôles d'accès présents.
+- Ne pas utiliser le même dégradé pour toutes les cartes.
+- Ne pas attribuer aléatoirement une couleur à chaque affichage.
+- Une entreprise doit conserver la même identité visuelle sur toutes ses offres.
+- Deux entreprises différentes doivent avoir des styles suffisamment distincts.
+- Les couleurs doivent rester harmonieuses et professionnelles.
+- Le design doit rester cohérent avec l'identité Soft UI Premium de JobConnect.
 
-### CV et confidentialité
+### 4. Ajout d'une offre PayPal
 
-- Le CV est limité aux fichiers de type PDF, avec une limite de 5 Mo.
-- Les CV sont stockés sur le disque privé et leur téléchargement passe par une route protégée et des contrôles d'autorisation.
-- La validation contrôle l'extension et le type MIME ; la structure interne d'un PDF n'est pas analysée séparément.
+Ajouter également une entreprise PayPal avec une offre de démonstration enregistrée réellement dans MySQL.
 
-### Administration et présentation
+Design :
+- Bleu PayPal et noir.
+- Dégradé bleu vers bleu nuit/noir.
+- Effet lumineux bleu discret.
+- Nom PAYPAL visible.
+- Texte clair.
+- Coins arrondis et effet hover élégant.
 
-- Tableau de bord admin, liste et filtrage des utilisateurs, suspension/réactivation des comptes, gestion des offres.
-- Le style Soft UI est présent et partagé par les pages Blade. Des règles responsive existent pour les seuils 1050 px et 700 px.
-- Les cartes d'offres actuelles utilisent un style générique, pas d'identité Netflix/Spotify.
+Utiliser le système existant des comptes recruteurs, profils d'entreprise et offres.
 
-## 4. Présent mais incomplet ou à corriger
+Ne pas inventer des informations professionnelles sans validation : demander les informations manquantes si elles ne sont pas définies.
 
-| Problème | Fichier(s) concerné(s) | Correction nécessaire |
-|---|---|---|
-| L'administrateur ne dispose pas d'une page/route de détail d'un utilisateur. La liste montre quelques informations et permet de suspendre/réactiver. | `jobconnect-laravel/routes/web.php`, `jobconnect-laravel/app/Http/Controllers/Admin/UserController.php`, `jobconnect-laravel/resources/views/admin/users/index.blade.php` | Ajouter une route et une vue de détail protégées par le rôle admin, sans exposer de données sensibles inutiles. |
-| Le tableau admin a une largeur minimale de 800 px et défile horizontalement sur petit écran ; il ne se replie pas en cartes. | `jobconnect-laravel/public/css/app.css` | Vérifier sur mobile et, si nécessaire, adapter le tableau sans remplacer le style Soft UI. |
-| Le guide de migration contient des commandes dangereuses et des noms de migration qui ne correspondent pas tous au projet courant. Il propose `migrate:fresh --seed`, qui peut effacer les tables de la base ciblée. Il demande aussi de supprimer une migration `create_users_table` qui existe ici et crée `users`, `password_reset_tokens` et `sessions`. | `laravel-port/README_MIGRATION.md`, `jobconnect-laravel/database/migrations/0001_01_01_000000_create_users_table.php` | Corriger le guide après approbation. **Ne pas exécuter `migrate:fresh` ni supprimer ces migrations.** |
-| Le guide de migration décrit une base Laravel 11+, tandis que l'application actuelle utilise Laravel 13. | `laravel-port/README_MIGRATION.md`, `jobconnect-laravel/composer.json` | Mettre à jour la documentation pour l'application réellement présente. |
-| La couverture automatisée ne démontre pas à elle seule tous les scénarios manuels demandés. La dernière exécution connue avant cet audit était de 11 tests / 64 assertions ; elle n'a pas été relancée pendant cet audit. | `jobconnect-laravel/tests/Feature/DemoAccountsTest.php`, `jobconnect-laravel/phpunit.xml` | Après autorisation, compléter les scénarios manquants et exécuter les tests uniquement sur `jobconnect_test`. |
+### 5. Contraintes techniques
 
-## 5. Absent et à restaurer
+- Les offres existantes doivent conserver leurs informations et leurs relations.
+- Ne supprimer aucune offre.
+- Ne modifier aucune migration ni structure de base de données.
+- Ne pas créer de fausses cartes uniquement en HTML.
+- Utiliser les données réelles de MySQL.
+- Utiliser un système centralisé de personnalisation des couleurs par entreprise.
+- Éviter de dupliquer les règles CSS.
+- Conserver le responsive design.
+- Vérifier l'affichage sur ordinateur et mobile.
+- Préserver les fonctionnalités de recherche, de candidature et de gestion des offres.
 
-1. **Données Netflix et Spotify :** comptes recruteurs, profils d'entreprise et offres demandés absents de la base et de `DemoSeeder`.
-2. **Identité visuelle des offres :** styles spécifiques Netflix/Spotify absents ; les autres cartes sont actuellement génériques. Toute restauration doit conserver le style Soft UI des autres entreprises.
-3. **Détail d'un utilisateur pour l'admin :** route et vue dédiées absentes.
+### 6. Résultat attendu
 
-Les seeders à ajouter devront être idempotents (`updateOrCreate` ou équivalent), ne pas dupliquer les comptes/offres et ne pas supprimer les données existantes.
+Je veux une page d'offres qui ressemble à une plateforme de recrutement Premium moderne.
 
-## 6. Vérifications techniques effectuées
+Chaque carte doit avoir sa propre personnalité visuelle, tout en appartenant au même système graphique.
 
-- `php artisan route:list --except-vendor` : **43 routes** recensées.
-- `php artisan migrate:status` : **6 migrations, toutes appliquées** ; commande utilisée en lecture seule.
-- `composer validate --no-check-publish` : valide.
-- `php -l` : syntaxe valide sur **43 fichiers PHP** d'application, de base de données et de routes.
-- Aucun test de connexion interactif n'a été effectué pendant cet audit. L'environnement utilise des sessions en base ; les parcours authentifiés et les modifications de données doivent être vérifiés de façon contrôlée après approbation.
-- Aucun `migrate`, `migrate:fresh`, seeding, test ou push applicatif n'a été lancé pendant l'audit.
+Le résultat doit être élégant, professionnel, spectaculaire et cohérent.
 
-## 7. Plan de restauration priorisé — en attente d'autorisation
-
-1. Corriger le guide de migration pour retirer les consignes destructrices et refléter Laravel 13/MySQL 8/port 3306.
-2. Ajouter les comptes, profils d'entreprise et offres Netflix/Spotify dans un seeder idempotent, sans toucher aux données existantes.
-3. Ajouter le détail admin d'un utilisateur avec contrôle d'accès.
-4. Ajouter les styles spécifiques des deux cartes et vérifier l'affichage mobile/ordinateur tout en gardant le style Soft UI général.
-5. Compléter les tests ciblés et les exécuter sur la base de test séparée `jobconnect_test`.
-6. Faire les tests de parcours et d'interface, puis rapporter explicitement les résultats.
-
-**Aucune étape de restauration ou de correction de l'application ne doit commencer sans autorisation explicite. Ne jamais lancer `php artisan migrate:fresh` et ne jamais supprimer/réinitialiser `jobconnect`.**
+Les cartes Netflix, Spotify, PayPal et toutes les autres entreprises doivent être intégrées dans le même système de design.
