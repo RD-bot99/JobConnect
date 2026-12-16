@@ -1,7 +1,157 @@
-J’ai constaté la nouvelle version du fichier sur GitHub, dans le commit [`a96bbf1`](https://github.com/RD-bot99/JobConnect/commit/a96bbf1). Elle demande maintenant de préparer le storyboard et le texte d’une vidéo académique de deux minutes — pas de modifier les offres. Je n’ai appliqué aucun changement. La branche locale est en retard d’un commit.
+# JOBCONNECT — MISE EN CONFORMITÉ AVEC LE CAHIER DES CHARGES
 
-**Mon avis :** le prompt est bien structuré et insiste à juste titre sur les preuves réelles, la sécurité et le respect du chronométrage. Mais il y a deux points importants à régler avant de faire la vidéo :
+Tu dois intervenir sur mon projet **JobConnect**, une application web de recrutement développée avec Laravel 13, PHP 8.5, MySQL 8, Blade, HTML, CSS et JavaScript.
 
-- Je n’ai trouvé aucun document ou schéma MCD/MLD dans le dépôt. Il faudra fournir les vrais schémas ou baser la présentation sur des documents validés, sans en inventer.
-- Le prompt mentionne `COMPETENCE`, `skills` et les tables pivot `candidate_skill` / `job_skill`. Or, la base actuelle ne contient pas ces tables : les compétences du candidat sont stockées dans un champ texte de `candidate_profiles`. À l’inverse, la contrainte d’unicité des candidatures est bien présente dans la migration `applications`.
-Le socle technique annoncé semble cohérent avec le projet (`composer.json`). En revanche, montrer en détail les espaces visiteur, candidat, recruteur, administrateur, la conception et la sécurité en moins de deux minutes risque d’être trop chargé. Il faudra privilégier quelques démonstrations rapides et représentatives, et présenter les tables de compétences comme **non implémentées**.
+## 1. Objectif
+
+Je veux que l'application corresponde réellement au cahier des charges fonctionnel et technique du projet.
+
+Avant toute modification :
+- Analyse le dépôt GitHub et la version locale.
+- Lis le cahier des charges complet.
+- Examine les contrôleurs, modèles, migrations, routes, vues, middlewares et tests.
+- Compare les fonctionnalités demandées avec celles réellement implémentées.
+- Identifie précisément les éléments manquants, incomplets ou défectueux.
+
+Ne suppose jamais qu'une fonctionnalité fonctionne simplement parce que son code existe.
+
+## 2. Fonctionnalités à respecter
+
+### A. Utilisateurs et profils
+- Inscription et connexion des candidats.
+- Inscription et connexion des recruteurs.
+- Connexion administrateur sans inscription publique.
+- Déconnexion.
+- Gestion et modification du profil candidat.
+- Gestion du profil entreprise.
+- Blocage des utilisateurs suspendus.
+- Autorisations selon les rôles.
+
+### B. Visiteur et offres
+- Afficher les offres publiées.
+- Consulter les détails d'une offre.
+- Rechercher par titre, ville et type de contrat.
+- Ne pas afficher les offres fermées ou non publiées aux visiteurs.
+
+### C. Candidat
+- Consulter et modifier son profil.
+- Rechercher et consulter les offres.
+- Postuler avec un CV PDF.
+- Ajouter un message facultatif.
+- Empêcher les candidatures multiples à une même offre.
+- Consulter ses propres candidatures.
+- Consulter le statut de chaque candidature.
+
+### D. Recruteur
+- Gérer son profil entreprise.
+- Ajouter, modifier, fermer, rouvrir et supprimer ses offres.
+- Consulter les candidatures de ses propres offres.
+- Télécharger les CV de manière sécurisée.
+- Accepter ou refuser une candidature.
+
+### E. Administrateur
+- Consulter et filtrer les utilisateurs.
+- Suspendre et réactiver les comptes.
+- Consulter et gérer les offres.
+- Fermer ou supprimer les offres inappropriées.
+- Ajouter une page de détails utilisateur si elle manque.
+
+### F. Sécurité
+- Protéger les routes selon les rôles.
+- Empêcher un candidat de consulter les candidatures des autres.
+- Empêcher un recruteur de gérer les offres des autres recruteurs.
+- Protéger les fichiers CV dans un stockage privé.
+- Autoriser uniquement les CV PDF selon les limites définies.
+- Vérifier les mots de passe hachés.
+- Vérifier la protection CSRF.
+- Empêcher les candidatures aux offres fermées ou expirées.
+
+## 3. Respecter la base de données actuelle
+
+Important :
+
+Les tables principales existantes sont :
+- users
+- candidate_profiles
+- company_profiles
+- jobs
+- applications
+
+Les compétences du candidat sont actuellement stockées dans un champ texte de `candidate_profiles`.
+
+Ne crée PAS artificiellement les tables :
+- skills
+- candidate_skill
+- job_skill
+
+Ces tables ne font pas partie de l'implémentation actuelle et leur ajout n'est pas nécessaire pour respecter le cahier des charges.
+
+La contrainte d'unicité empêchant un candidat de postuler plusieurs fois à la même offre existe déjà dans la migration `applications`. Ne la duplique pas.
+
+Ne modifie pas inutilement la structure de la base de données.
+
+## 4. Améliorations à effectuer
+
+- Ajouter la page de détails utilisateur dans l'administration si elle est toujours absente.
+- Améliorer l'affichage du tableau administrateur sur mobile.
+- Corriger le fichier `laravel-port/README_MIGRATION.md` : supprimer les instructions obsolètes ou dangereuses et documenter correctement Laravel 13 et la base actuelle.
+- Vérifier et corriger les éventuels problèmes détectés pendant les tests.
+
+Ne modifie pas inutilement le design Soft UI existant.
+
+## 5. Règles de sécurité absolues
+
+- Ne jamais exécuter `php artisan migrate:fresh` sur la base principale.
+- Ne jamais supprimer ou réinitialiser la base `jobconnect`.
+- Ne jamais supprimer les données existantes.
+- Ne jamais supprimer les migrations existantes sans justification.
+- Ne jamais écraser les fichiers fonctionnels sans vérifier leur contenu.
+- Conserver une sauvegarde avant toute modification risquée.
+- Utiliser exclusivement `jobconnect_test` pour les tests destructifs.
+- Ne jamais publier de mots de passe ou de données personnelles dans GitHub.
+
+## 6. Méthode de travail obligatoire
+
+Travaille progressivement, dans cet ordre :
+
+1. Vérifier les profils candidat et entreprise.
+2. Vérifier et corriger la gestion des candidatures.
+3. Vérifier et compléter l'espace administrateur.
+4. Vérifier la sécurité et les autorisations.
+5. Améliorer l'affichage mobile.
+6. Corriger la documentation.
+7. Exécuter les tests automatisés et les tests fonctionnels.
+8. Vérifier que les fonctionnalités existantes fonctionnent toujours.
+
+Pour chaque étape :
+- Explique le problème identifié.
+- Indique les fichiers concernés.
+- Effectue uniquement les modifications nécessaires.
+- Présente les modifications réalisées.
+- Exécute les vérifications adaptées.
+- Indique clairement ce qui fonctionne et ce qui reste à faire.
+
+Ne passe pas à l'étape suivante si l'étape actuelle présente encore des erreurs importantes.
+
+## 7. Tests et validation finale
+
+Vérifie les 12 scénarios de validation du cahier des charges.
+
+Fournis un tableau final avec :
+- Fonctionnalité.
+- État : fonctionnel, corrigé, incomplet ou non implémenté.
+- Test effectué.
+- Résultat obtenu.
+- Fichiers modifiés.
+
+Distingue les tests automatisés des tests manuels réellement effectués.
+
+## 8. Consigne finale
+
+Je veux une application réellement conforme au cahier des charges, stable, sécurisée et présentable devant mon professeur.
+
+Ne fabrique aucune fonctionnalité et ne prétends jamais qu'un test a réussi sans l'avoir exécuté.
+
+**Commence uniquement par l'étape 1 : vérifier les profils candidat et entreprise.** Ne réalise pas toutes les étapes en une seule fois. Attends ma validation avant de continuer.
+
+Ne prépare pas encore le storyboard ni la vidéo. Nous nous en occuperons lorsque l'application sera vérifiée et conforme.
