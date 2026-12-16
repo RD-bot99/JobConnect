@@ -1,0 +1,320 @@
+# JOBCONNECT — AUDIT COMPLET ET RESTAURATION DU PROJET
+
+Je travaille sur mon projet académique **JobConnect**, une application web de mise en relation entre recruteurs et candidats, développée avec Laravel.
+
+J'ai rencontré un problème sur ma machine et j'ai perdu la dernière version de mon application. J'ai donc recommencé presque depuis le début et récupéré une version précédente.
+
+Je veux maintenant retrouver toutes les fonctionnalités et améliorations de la dernière version, sans perdre ce qui fonctionne déjà.
+
+## ⚠️ 1. RÈGLE OBLIGATOIRE : SAUVEGARDE AVANT TOUTE INTERVENTION
+
+**Avant toute restauration, modification ou correction :**
+
+1. Faire une copie complète du dossier `jobconnect-laravel` dans un emplacement sécurisé.
+2. Effectuer une sauvegarde complète de la base de données MySQL `jobconnect`.
+3. Vérifier que les deux sauvegardes existent et sont accessibles.
+4. Ne jamais modifier ou supprimer les sauvegardes originales.
+5. **Ne jamais exécuter `php artisan migrate:fresh`**, car cette commande pourrait supprimer toutes mes données.
+6. Ne jamais supprimer ou réinitialiser la base de données `jobconnect`.
+7. Privilégier les corrections ciblées et les migrations normales uniquement si elles sont nécessaires.
+
+**Aucune restauration ni modification du projet ne doit commencer avant la confirmation de ces deux sauvegardes.**
+
+## 2. ÉTAT ACTUEL DU PROJET
+
+Voici l'état actuel :
+
+- Projet GitHub : `RD-bot99/JobConnect`
+- Branche : `main`
+- Application Laravel : dossier `jobconnect-laravel/`
+- Framework : Laravel 13
+- PHP : 8.5
+- Base de données : MySQL Community Server 8
+- Port MySQL : `3307`
+- Base principale : `jobconnect`
+- Base de test : `jobconnect_test`
+- Serveur Laravel : `http://127.0.0.1:8000`
+- Design Soft UI : déjà récupéré et fonctionnel.
+- Application Laravel : accessible et fonctionnelle.
+- Offres Netflix et Spotify : pas encore récupérées.
+
+Le projet utilise Blade, CSS et JavaScript classiques. Vite n'est pas nécessaire pour démarrer l'application Laravel.
+
+## 3. PREMIÈRE ÉTAPE : AUDIT COMPLET SANS MODIFICATION
+
+Avant de modifier quoi que ce soit, analyse entièrement le projet existant.
+
+Vérifie les éléments suivants :
+
+### A. Structure et environnement
+- Structure des dossiers et fichiers.
+- Configuration `.env`.
+- Connexion MySQL.
+- Migrations et seeders.
+- Modèles Eloquent.
+- Contrôleurs.
+- Routes web.
+- Middleware.
+- Vues Blade.
+- CSS et JavaScript.
+- Gestion des fichiers et stockage privé.
+- Configuration de l'authentification.
+
+### B. Authentification et sécurité
+- Inscription candidat.
+- Inscription recruteur.
+- Connexion et déconnexion.
+- Gestion des rôles.
+- Gestion des comptes suspendus.
+- Protection des routes.
+- Protection CSRF.
+- Mots de passe hashés.
+- Interdiction de l'inscription publique des administrateurs.
+
+### C. Espace candidat
+- Tableau de bord.
+- Consultation du profil.
+- Modification du profil.
+- Consultation des offres.
+- Recherche par titre, ville et type de contrat.
+- Consultation des détails d'une offre.
+- Candidature avec CV PDF.
+- Message facultatif.
+- Blocage des candidatures en double.
+- Consultation des candidatures personnelles.
+- Consultation du statut de chaque candidature.
+
+### D. Espace recruteur
+- Tableau de bord.
+- Modification du profil de l'entreprise.
+- Création d'une offre.
+- Modification d'une offre.
+- Suppression d'une offre.
+- Consultation des offres personnelles.
+- Consultation des candidatures reçues.
+- Consultation des informations des candidats.
+- Téléchargement sécurisé des CV PDF.
+- Acceptation ou refus des candidatures.
+- Interdiction de gérer les offres des autres recruteurs.
+
+### E. Espace administrateur
+- Tableau de bord.
+- Consultation des utilisateurs.
+- Consultation des détails des utilisateurs.
+- Activation et désactivation des comptes.
+- Consultation des offres.
+- Fermeture des offres.
+- Suppression des offres non conformes.
+- Protection de toutes les routes administrateur.
+
+### F. Règles métier et sécurité
+- Un candidat ne peut postuler qu'une seule fois à une même offre.
+- Une offre fermée ne peut plus recevoir de candidature.
+- Un candidat ne peut consulter que ses propres candidatures.
+- Un recruteur ne peut consulter que les candidatures de ses offres.
+- Les CV doivent être des fichiers PDF valides.
+- Les CV doivent rester privés.
+- Un utilisateur suspendu ne doit pas pouvoir accéder à son compte.
+- Les statuts possibles sont : `pending`, `accepted`, `rejected`.
+
+## 4. RÉCUPÉRATION DU DESIGN SOFT UI
+
+Le design Soft UI est déjà récupéré. Il faut le conserver et vérifier qu'il est présent sur toutes les pages concernées.
+
+Vérifie :
+- Page d'accueil.
+- Liste des offres publiques.
+- Cartes des offres.
+- Barre de recherche et filtres.
+- Pages de détails des offres.
+- Espace candidat.
+- Espace recruteur.
+- Espace administrateur.
+- Formulaires et boutons.
+- Responsive design sur ordinateur et mobile.
+
+Conserve le style existant :
+- Cartes arrondies.
+- Couleurs pastel.
+- Espacements harmonieux.
+- Ombres douces.
+- Typographie moderne.
+- Animations légères.
+- Effets hover.
+- Interface claire et professionnelle.
+
+Ne remplace pas le design existant par un autre.
+
+## 5. RESTAURATION DES OFFRES NETFLIX ET SPOTIFY
+
+Ces deux offres existaient dans mon ancienne version. Elles doivent être récupérées.
+
+### Netflix
+
+Compte recruteur :
+- Email : `rh@netflix.ma`
+- Mot de passe : `demo1234`
+- Rôle : recruiter
+- Entreprise : Netflix
+- Secteur : Streaming et divertissement
+- Ville : Casablanca
+
+Offre :
+- Titre : Développeur Full Stack
+- Ville : Casablanca
+- Contrat : CDI
+- Salaire : 18 000 MAD/mois
+- Statut : publiée
+
+Design de la carte :
+- Dégradé rouge Netflix `#E50914` vers noir `#141414`.
+- Texte blanc.
+- Lueur rouge discrète.
+- Effet hover élégant.
+- Identité visuelle Netflix reconnaissable.
+
+### Spotify
+
+Compte recruteur :
+- Email : `rh@spotify.ma`
+- Mot de passe : `demo1234`
+- Rôle : recruiter
+- Entreprise : Spotify
+- Secteur : Audio et streaming musical
+- Ville : Rabat
+
+Offre :
+- Titre : Développeur Web
+- Ville : Rabat
+- Contrat : CDI
+- Salaire : 15 000 MAD/mois
+- Statut : publiée
+
+Design de la carte :
+- Dégradé vert Spotify `#1DB954` vers noir `#121212`.
+- Texte blanc.
+- Lueur verte discrète.
+- Effet hover élégant.
+- Identité visuelle Spotify reconnaissable.
+
+### Règles importantes
+- Les offres doivent être enregistrées dans MySQL, pas seulement affichées en HTML.
+- Les comptes et offres doivent être créés avec un seeder.
+- Le seeder doit utiliser `updateOrCreate` ou une méthode équivalente pour éviter les doublons.
+- Les deux recruteurs doivent pouvoir se connecter.
+- Netflix doit gérer uniquement son offre.
+- Spotify doit gérer uniquement son offre.
+- Les candidats doivent pouvoir consulter les deux offres et postuler.
+- Les détails des offres doivent fonctionner.
+- Les cartes Netflix et Spotify doivent conserver leur design spécifique.
+- Les autres entreprises doivent garder le design Soft UI classique.
+
+Ne crée pas de nouveaux champs en base si les champs existants suffisent.
+
+## 6. AUTRES ÉLÉMENTS À VÉRIFIER
+
+Vérifie également :
+- Les comptes de démonstration.
+- Les données de démonstration.
+- Les offres déjà présentes.
+- Les candidatures déjà enregistrées.
+- Les seeders existants.
+- Le README.
+- Les instructions d'installation.
+- Les commandes de lancement.
+- Les tests automatisés.
+- Les éventuelles erreurs PHP ou Laravel.
+- Les éventuels liens ou boutons qui ne fonctionnent pas.
+- Les pages manquantes.
+- Les différences entre la version actuelle et les fonctionnalités de l'ancienne version.
+
+## 7. MÉTHODE DE TRAVAIL OBLIGATOIRE
+
+Travaille en deux phases.
+
+### PHASE 1 : AUDIT
+
+Pour le moment, ne modifie aucun fichier.
+
+Présente-moi un rapport détaillé avec trois catégories :
+
+**1. Déjà présent et fonctionnel**
+- Liste les éléments vérifiés et fonctionnels.
+
+**2. Présent mais incomplet ou défectueux**
+- Liste les éléments qui nécessitent une correction.
+
+**3. Absent et à restaurer**
+- Liste les éléments manquants.
+
+Pour chaque problème, indique :
+- Le fichier concerné.
+- Son chemin exact.
+- Le problème constaté.
+- La correction nécessaire.
+
+Termine avec un plan de restauration priorisé.
+
+### PHASE 2 : RESTAURATION ET CORRECTIONS
+
+Après l'audit, restaure uniquement les éléments réellement absents ou défectueux.
+
+Respecte impérativement ces règles :
+
+1. Ne supprime aucune fonctionnalité qui fonctionne.
+2. Ne réécris pas inutilement les contrôleurs, modèles ou routes.
+3. Ne modifie pas les migrations sans nécessité réelle.
+4. Ne touche pas au design Soft UI déjà fonctionnel, sauf correction nécessaire.
+5. Ne crée pas de doublons dans les comptes, offres ou candidatures.
+6. Ne supprime aucune donnée existante.
+7. Ne lance jamais `migrate:fresh`.
+8. Fais des modifications ciblées.
+9. Indique les fichiers modifiés et explique chaque modification.
+10. Travaille étape par étape et vérifie chaque modification.
+
+## 8. TESTS FINAUX OBLIGATOIRES
+
+Après la restauration, vérifie :
+
+- Connexion administrateur.
+- Connexion candidat.
+- Connexion recruteur.
+- Inscription candidat.
+- Inscription recruteur.
+- Blocage des comptes suspendus.
+- Protection des routes selon les rôles.
+- Création et modification des offres.
+- Recherche et filtres.
+- Consultation des détails des offres.
+- Candidature avec un vrai fichier PDF.
+- Blocage des candidatures en double.
+- Refus des fichiers non PDF.
+- Consultation des candidatures par le recruteur.
+- Acceptation et refus des candidatures.
+- Consultation des statuts par le candidat.
+- Téléchargement privé des CV.
+- Gestion des utilisateurs par l'administrateur.
+- Gestion des offres par l'administrateur.
+- Isolation des données entre recruteurs.
+- Affichage du design Soft UI.
+- Affichage des cartes Netflix et Spotify.
+- Responsive design sur mobile et ordinateur.
+
+Exécute les tests automatisés disponibles et indique clairement les résultats.
+
+## 9. RAPPORT FINAL
+
+À la fin, donne-moi :
+
+1. La liste des fonctionnalités récupérées.
+2. La liste des bugs corrigés.
+3. La liste des fichiers créés.
+4. La liste des fichiers modifiés.
+5. Les commandes exécutées.
+6. Les tests réussis et échoués.
+7. Les éventuels problèmes restants.
+8. Les étapes manuelles que je dois encore effectuer.
+
+**OBJECTIF FINAL :** retrouver une version complète, stable, sécurisée et fonctionnelle de JobConnect, avec le design Soft UI et les offres Netflix et Spotify, sans perdre les données ni casser les fonctionnalités déjà présentes.
+
+Commence obligatoirement par vérifier les sauvegardes, puis effectue uniquement l'audit. Attends mon accord avant de passer à la phase de restauration.
