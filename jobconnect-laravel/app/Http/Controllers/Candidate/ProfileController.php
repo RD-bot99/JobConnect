@@ -7,27 +7,28 @@ use App\Http\Requests\Candidate\UpdateProfileRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class ProfileController extends Controller
 {
-    public function show(Request $request): View
+    public function show(Request $request): Response
     {
         $user = $request->user();
         $profile = $user->candidateProfile()->firstOrCreate(['user_id' => $user->id]);
 
-        return view('candidate.profile.show', [
+        return Inertia::render('Profile/Show', [
             'user' => $user,
             'profile' => $profile,
         ]);
     }
 
-    public function edit(Request $request): View
+    public function edit(Request $request): Response
     {
         $user = $request->user();
         $profile = $user->candidateProfile()->firstOrCreate(['user_id' => $user->id]);
 
-        return view('candidate.profile.edit', [
+        return Inertia::render('Profile/Edit', [
             'user' => $user,
             'profile' => $profile,
         ]);

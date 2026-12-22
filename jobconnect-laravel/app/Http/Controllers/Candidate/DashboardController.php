@@ -4,12 +4,14 @@ namespace App\Http\Controllers\Candidate;
 
 use App\Http\Controllers\Controller;
 use App\Models\Application;
+use App\Support\PageData;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class DashboardController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): Response
     {
         $user = $request->user();
         $profile = $user->candidateProfile()->firstOrCreate(['user_id' => $user->id]);
@@ -30,11 +32,11 @@ class DashboardController extends Controller
             ->take(3)
             ->get();
 
-        return view('candidate.dashboard', [
+        return Inertia::render('Dashboard', [
             'user' => $user,
             'profile' => $profile,
             'counts' => $counts,
-            'recentApplications' => $recentApplications,
+            'recentApplications' => $recentApplications->map(PageData::application(...)),
         ]);
     }
 }

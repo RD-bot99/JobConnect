@@ -6,16 +6,18 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Candidate\StoreApplicationRequest;
 use App\Models\Application;
 use App\Models\Job;
+use App\Support\PageData;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 use Throwable;
 
 class ApplicationController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): Response
     {
         $user = $request->user();
         $profile = $user->candidateProfile()->firstOrCreate(['user_id' => $user->id]);
@@ -49,23 +51,23 @@ class ApplicationController extends Controller
         $applications = $applicationsQuery
             ->latest('applied_at')
             ->latest('id')
-            ->paginate(9);
+            ->paginate(9)->withQueryString();
 
-        return view('candidate.applications.index', [
-            'applications' => $applications,
+        return Inertia::render('Applications/Index', [
+            'applications' => $applications->through(PageData::application(...)),
             'counts' => $counts,
             'activeStatus' => $activeStatus,
         ]);
     }
 
-    public function show(Application $application): View
+    public function show(Application $application): Response
     {
         Gate::authorize('view', $application);
 
         $application->load(['job.companyProfile']);
 
-        return view('candidate.applications.show', [
-            'application' => $application,
+        return Inertia::render('Applications/Show', [
+            'application' => PageData::application($application),
         ]);
     }
 
