@@ -4,10 +4,28 @@ JobConnect est une application Laravel de recrutement pour les candidats, les
 recruteurs et les administrateurs. Le projet Laravel exécutable se trouve dans
 [`jobconnect-laravel`](./jobconnect-laravel).
 
+L’interface utilise React, Inertia, Tailwind CSS et Vite. Laravel gère les
+sessions, les rôles et la validation des formulaires. Le [guide frontend](./jobconnect-laravel/FRONTEND.md)
+présente les composants, les filtres et les tests navigateur.
+
+## Aperçus
+
+Ces captures utilisent les données de démonstration de `jobconnect_test`.
+
+| Écran | Ordinateur | Mobile |
+|---|---|---|
+| Accueil | [1440 px](./accueil-1440.png) | [375 px](./accueil-375.png) |
+| Offres | [1440 px](./offres-1440.png) | [375 px](./offres-375.png) |
+| Candidat | [1440 px](./candidate-1440.png) | [375 px](./candidate-375.png) |
+| Recruteur | [1440 px](./recruiter-1440.png) | [375 px](./recruiter-375.png) |
+| Administration | [1440 px](./admin-1440.png) | [375 px](./admin-375.png) |
+| Utilisateurs | [1440 px](./utilisateurs-1440.png) | [375 px](./utilisateurs-375.png) |
+
 ## Prérequis
 
 - PHP 8.3+ avec `pdo_mysql`, `mbstring`, `openssl` et `fileinfo`
 - Composer
+- Node.js et npm (compilation vérifiée avec Node 24)
 - MySQL Community Server 8.0+
 
 ## Démarrage local
@@ -17,6 +35,8 @@ Depuis la racine du dépôt, dans PowerShell :
 ```powershell
 Set-Location .\jobconnect-laravel
 composer install
+npm ci
+npm run build
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
