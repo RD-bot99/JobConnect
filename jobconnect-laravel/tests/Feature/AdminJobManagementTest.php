@@ -7,6 +7,8 @@ use App\Models\Job;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
+use Inertia\Testing\AssertableInertia as Page;
 use Tests\TestCase;
 
 class AdminJobManagementTest extends TestCase
@@ -17,6 +19,7 @@ class AdminJobManagementTest extends TestCase
     {
         parent::setUp();
 
+        Storage::fake('local');
         $this->seed(DatabaseSeeder::class);
     }
 
@@ -29,13 +32,13 @@ class AdminJobManagementTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.jobs.index', ['status' => Job::STATUS_PUBLISHED]))
             ->assertOk()
-            ->assertSee('Développeur web junior')
-            ->assertDontSee('Assistant RH');
+            ->assertInertia(fn (Page $page) => $page->where('jobs.data', fn ($rows) => collect($rows)->contains('title', 'Développeur web junior')))
+            ->assertInertia(fn (Page $page) => $page->where('jobs.data', fn ($rows) => ! collect($rows)->contains('title', 'Assistant RH')));
 
         $this->get(route('admin.jobs.index', ['status' => Job::STATUS_CLOSED]))
             ->assertOk()
-            ->assertSee('Assistant RH')
-            ->assertDontSee('Développeur web junior');
+            ->assertInertia(fn (Page $page) => $page->where('jobs.data', fn ($rows) => collect($rows)->contains('title', 'Assistant RH')))
+            ->assertInertia(fn (Page $page) => $page->where('jobs.data', fn ($rows) => ! collect($rows)->contains('title', 'Développeur web junior')));
 
         $this->patch(route('admin.jobs.toggle-status', $job))->assertRedirect();
         $this->assertSame(Job::STATUS_CLOSED, $job->fresh()->status);

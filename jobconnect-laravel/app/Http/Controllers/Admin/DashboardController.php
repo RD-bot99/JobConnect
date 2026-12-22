@@ -6,11 +6,13 @@ use App\Http\Controllers\Controller;
 use App\Models\Application;
 use App\Models\Job;
 use App\Models\User;
-use Illuminate\View\View;
+use App\Support\PageData;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class DashboardController extends Controller
 {
-    public function index(): View
+    public function index(): Response
     {
         $stats = [
             'users' => User::query()->count(),
@@ -33,10 +35,10 @@ class DashboardController extends Controller
             ->take(4)
             ->get();
 
-        return view('admin.dashboard', [
+        return Inertia::render('Dashboard', [
             'stats' => $stats,
-            'recentUsers' => $recentUsers,
-            'recentJobs' => $recentJobs,
+            'recentUsers' => $recentUsers->map(PageData::user(...)),
+            'recentJobs' => $recentJobs->map(PageData::job(...)),
         ]);
     }
 }

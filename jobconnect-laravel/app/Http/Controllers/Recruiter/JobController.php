@@ -5,14 +5,23 @@ namespace App\Http\Controllers\Recruiter;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Recruiter\StoreJobRequest;
 use App\Models\Job;
+use App\Support\PageData;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class JobController extends Controller
 {
-    public function index(Request $request): View
+    public function show(Job $job): Response
+    {
+        Gate::authorize('update', $job);
+
+        return Inertia::render('Jobs/Show', ['job' => PageData::job($job->load('companyProfile')->loadCount('applications')), 'manage' => true]);
+    }
+
+    public function index(Request $request): Response
     {
         $user = $request->user();
         $companyProfile = $user->companyProfile()->firstOrCreate([
@@ -41,19 +50,21 @@ class JobController extends Controller
             $jobsQuery->where('status', $activeStatus);
         }
 
+        $jobsQuery->filter($request->only('query'))->withCount('applications');
         $jobs = $jobsQuery
             ->latest('publication_date')
             ->latest('id')
-            ->paginate(9);
+            ->paginate(9)->withQueryString();
 
-        return view('recruiter.jobs.index', [
-            'jobs' => $jobs,
+        return Inertia::render('Jobs/Index', [
+            'jobs' => $jobs->through(PageData::job(...)),
             'counts' => $counts,
+            'search' => $request->query('query', ''),
             'activeStatus' => $activeStatus,
         ]);
     }
 
-    public function create(Request $request): View
+    public function create(Request $request): Response
     {
         $user = $request->user();
         $companyProfile = $user->companyProfile()->firstOrCreate([
@@ -64,7 +75,7 @@ class JobController extends Controller
 
         Gate::authorize('create', Job::class);
 
-        return view('recruiter.jobs.create', [
+        return Inertia::render('Jobs/Edit', [
             'user' => $user,
             'companyProfile' => $companyProfile,
         ]);
@@ -92,14 +103,14 @@ class JobController extends Controller
             ->with('success', 'Votre offre est maintenant publiée.');
     }
 
-    public function edit(Request $request, Job $job): View
+    public function edit(Request $request, Job $job): Response
     {
         Gate::authorize('update', $job);
 
-        return view('recruiter.jobs.edit', [
+        return Inertia::render('Jobs/Edit', [
             'user' => $request->user(),
             'companyProfile' => $request->user()->companyProfile,
-            'job' => $job,
+            'job' => PageData::job($job),
         ]);
     }
 

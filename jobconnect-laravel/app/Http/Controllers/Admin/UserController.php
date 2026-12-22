@@ -4,13 +4,15 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\PageData;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class UserController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): Response
     {
         $activeRole = (string) $request->query('role', '');
         $allowedRoles = [
@@ -35,21 +37,27 @@ class UserController extends Controller
             $usersQuery->where('role', $activeRole);
         }
 
-        $users = $usersQuery->paginate(12);
+        $search = trim($request->string('query')->toString());
+        if ($search !== '') {
+            $usersQuery->where(fn ($q) => $q->where('name', 'like', "%{$search}%")->orWhere('email', 'like', "%{$search}%"));
+        }
+        $users = $usersQuery->paginate(12)->withQueryString();
 
-        return view('admin.users.index', [
-            'users' => $users,
+        return Inertia::render('Users/Index', [
+            'users' => $users->through(PageData::user(...)),
             'counts' => $counts,
+            'search' => $search,
             'activeRole' => $activeRole,
         ]);
     }
 
-    public function show(User $user): View
+    public function show(User $user): Response
     {
         $user->load(['candidateProfile', 'companyProfile']);
 
-        return view('admin.users.show', [
-            'user' => $user,
+        return Inertia::render('Users/Show', [
+            'user' => PageData::user($user),
+            'profile' => $user->candidateProfile ?? $user->companyProfile,
         ]);
     }
 

@@ -5,13 +5,15 @@ namespace App\Http\Controllers\Recruiter;
 use App\Http\Controllers\Controller;
 use App\Models\Application;
 use App\Models\Job;
+use App\Support\PageData;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class DashboardController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): Response
     {
         $user = $request->user();
         $companyProfile = $user->companyProfile()->firstOrCreate([
@@ -30,6 +32,8 @@ class DashboardController extends Controller
             'published' => (clone $jobsQuery)->where('status', Job::STATUS_PUBLISHED)->count(),
             'closed' => (clone $jobsQuery)->where('status', Job::STATUS_CLOSED)->count(),
             'total_applications' => (clone $applicationsQuery)->count(),
+            'accepted' => (clone $applicationsQuery)->where('status', Application::STATUS_ACCEPTED)->count(),
+            'rejected' => (clone $applicationsQuery)->where('status', Application::STATUS_REJECTED)->count(),
             'pending_applications' => (clone $applicationsQuery)->where('status', Application::STATUS_PENDING)->count(),
         ];
 
@@ -40,11 +44,11 @@ class DashboardController extends Controller
             ->take(3)
             ->get();
 
-        return view('recruiter.dashboard', [
+        return Inertia::render('Dashboard', [
             'user' => $user,
             'companyProfile' => $companyProfile,
             'stats' => $stats,
-            'recentJobs' => $recentJobs,
+            'recentJobs' => $recentJobs->map(PageData::job(...)),
         ]);
     }
 }

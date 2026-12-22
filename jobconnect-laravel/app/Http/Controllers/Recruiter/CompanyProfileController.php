@@ -7,11 +7,12 @@ use App\Http\Requests\Recruiter\UpdateCompanyProfileRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class CompanyProfileController extends Controller
 {
-    public function edit(Request $request): View
+    public function edit(Request $request): Response
     {
         $user = $request->user();
         $companyProfile = $user->companyProfile()->firstOrCreate([
@@ -20,7 +21,7 @@ class CompanyProfileController extends Controller
             'company_name' => $user->name,
         ]);
 
-        return view('recruiter.company.edit', [
+        return Inertia::render('Profile/Edit', [
             'user' => $user,
             'companyProfile' => $companyProfile,
         ]);

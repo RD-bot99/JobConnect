@@ -5,10 +5,12 @@ namespace Tests\Feature;
 use App\Models\Application;
 use App\Models\Job;
 use App\Models\User;
+use Database\Seeders\BrandedCompanySeeder;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Inertia\Testing\AssertableInertia as Page;
 use Tests\TestCase;
 
 class DemoAccountsTest extends TestCase
@@ -94,30 +96,30 @@ class DemoAccountsTest extends TestCase
     {
         $this->get(route('jobs.index'))
             ->assertOk()
-            ->assertSee('Développeur web junior');
+            ->assertInertia(fn (Page $page) => $page->where('jobs.data', fn ($rows) => collect($rows)->contains('title', 'Développeur web junior')));
     }
 
     public function test_public_job_listing_excludes_closed_offers_and_supports_filters(): void
     {
         $this->get(route('jobs.index'))
             ->assertOk()
-            ->assertSee('7 offres disponibles')
-            ->assertDontSee('Assistant RH');
+            ->assertInertia(fn (Page $page) => $page->where('jobs.total', 7))
+            ->assertInertia(fn (Page $page) => $page->where('jobs.data', fn ($rows) => ! collect($rows)->contains('title', 'Assistant RH')));
 
         $this->get(route('jobs.index', ['query' => 'Développeur Web']))
             ->assertOk()
-            ->assertSee('Développeur Web')
-            ->assertDontSee('Ingénieur logiciel – Paiements');
+            ->assertInertia(fn (Page $page) => $page->where('jobs.data', fn ($rows) => collect($rows)->contains('title', 'Développeur Web')))
+            ->assertInertia(fn (Page $page) => $page->where('jobs.data', fn ($rows) => ! collect($rows)->contains('title', 'Ingénieur logiciel – Paiements')));
 
         $this->get(route('jobs.index', ['city' => 'Rabat', 'contract' => 'CDI']))
             ->assertOk()
-            ->assertSee('Développeur Web')
-            ->assertDontSee('Ingénieur logiciel – Paiements');
+            ->assertInertia(fn (Page $page) => $page->where('jobs.data', fn ($rows) => collect($rows)->contains('title', 'Développeur Web')))
+            ->assertInertia(fn (Page $page) => $page->where('jobs.data', fn ($rows) => ! collect($rows)->contains('title', 'Ingénieur logiciel – Paiements')));
     }
 
     public function test_branded_offers_are_idempotent_and_available_on_public_pages(): void
     {
-        $this->seed(\Database\Seeders\BrandedCompanySeeder::class);
+        $this->seed(BrandedCompanySeeder::class);
 
         $offers = [
             ['rh@netflix.ma', 'Netflix', 'NETFLIX', 'Développeur Full Stack', '18 000 MAD/mois'],
@@ -139,13 +141,11 @@ class DemoAccountsTest extends TestCase
             $this->assertSame(Job::STATUS_PUBLISHED, $job->status);
             $this->assertSame('CDI', $job->contract_type);
             $this->assertSame($salary, $job->salary);
-            $listing->assertSee($brandLabel)->assertSee($title);
+            $listing->assertInertia(fn (Page $page) => $page->where('jobs.data', fn ($rows) => collect($rows)->contains(fn ($row) => strtoupper($row['company']) === $brandLabel && $row['title'] === $title)));
 
             $this->get(route('jobs.show', $job))
                 ->assertOk()
-                ->assertSee($companyName)
-                ->assertSee($title)
-                ->assertSee($salary);
+                ->assertInertia(fn (Page $page) => $page->component('Jobs/Show')->where('job.company', $companyName)->where('job.title', $title)->where('job.salary', $salary));
         }
 
         $this->assertDatabaseCount('company_profiles', 5);
@@ -162,8 +162,8 @@ class DemoAccountsTest extends TestCase
         $this->actingAs($netflixRecruiter)
             ->get(route('recruiter.jobs.index'))
             ->assertOk()
-            ->assertSee('Développeur Full Stack')
-            ->assertDontSee('Développeur Web');
+            ->assertInertia(fn (Page $page) => $page->where('jobs.data', fn ($rows) => collect($rows)->contains('title', 'Développeur Full Stack')))
+            ->assertInertia(fn (Page $page) => $page->where('jobs.data', fn ($rows) => ! collect($rows)->contains('title', 'Développeur Web')));
 
         $this->get(route('recruiter.jobs.edit', $spotifyJob))
             ->assertForbidden();

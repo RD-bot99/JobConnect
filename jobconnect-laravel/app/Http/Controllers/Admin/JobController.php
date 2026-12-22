@@ -4,14 +4,23 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Job;
+use App\Support\PageData;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class JobController extends Controller
 {
-    public function index(Request $request): View
+    public function show(Job $job): Response
+    {
+        Gate::authorize('viewAny', $job);
+
+        return Inertia::render('Jobs/Show', ['job' => PageData::job($job->load('companyProfile')->loadCount('applications')), 'manage' => true]);
+    }
+
+    public function index(Request $request): Response
     {
         $activeStatus = (string) $request->query('status', '');
         if (! in_array($activeStatus, [Job::STATUS_PUBLISHED, Job::STATUS_CLOSED], true)) {
@@ -32,11 +41,13 @@ class JobController extends Controller
             $jobsQuery->where('status', $activeStatus);
         }
 
-        $jobs = $jobsQuery->paginate(12);
+        $jobsQuery->filter($request->only('query'))->withCount('applications');
+        $jobs = $jobsQuery->paginate(12)->withQueryString();
 
-        return view('admin.jobs.index', [
-            'jobs' => $jobs,
+        return Inertia::render('Jobs/Index', [
+            'jobs' => $jobs->through(PageData::job(...)),
             'counts' => $counts,
+            'search' => $request->query('query', ''),
             'activeStatus' => $activeStatus,
         ]);
     }
@@ -63,6 +74,6 @@ class JobController extends Controller
 
         $job->delete();
 
-        return back()->with('success', 'L’offre a été supprimée logiquement.');
+        return redirect()->route('admin.jobs.index')->with('success', 'L’offre a été supprimée logiquement.');
     }
 }

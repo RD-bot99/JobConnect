@@ -75,6 +75,7 @@ Route::prefix('recruiter')
         Route::get('/offres', [RecruiterJobController::class, 'index'])->name('jobs.index');
         Route::get('/offres/nouvelle', [RecruiterJobController::class, 'create'])->name('jobs.create');
         Route::post('/offres', [RecruiterJobController::class, 'store'])->name('jobs.store');
+        Route::get('/offres/{job}', [RecruiterJobController::class, 'show'])->name('jobs.show');
         Route::get('/offres/{job}/modifier', [RecruiterJobController::class, 'edit'])->name('jobs.edit');
         Route::put('/offres/{job}', [RecruiterJobController::class, 'update'])->name('jobs.update');
         Route::patch('/offres/{job}/fermer', [RecruiterJobController::class, 'close'])->name('jobs.close');
@@ -99,6 +100,7 @@ Route::prefix('admin')
         Route::patch('/utilisateurs/{user}/statut', [AdminUserController::class, 'toggleStatus'])->name('users.toggle');
 
         Route::get('/offres', [AdminJobController::class, 'index'])->name('jobs.index');
+        Route::get('/offres/{job}', [AdminJobController::class, 'show'])->name('jobs.show');
         Route::patch('/offres/{job}/statut', [AdminJobController::class, 'toggleStatus'])->name('jobs.toggle-status');
         Route::delete('/offres/{job}', [AdminJobController::class, 'destroy'])->name('jobs.destroy');
     });

@@ -4,15 +4,17 @@ namespace App\Http\Controllers\Recruiter;
 
 use App\Http\Controllers\Controller;
 use App\Models\Application;
+use App\Support\PageData;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class ApplicationController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): Response
     {
         $user = $request->user();
         $companyProfile = $user->companyProfile()->firstOrCreate([
@@ -52,23 +54,23 @@ class ApplicationController extends Controller
         $applications = $applicationsQuery
             ->latest('applied_at')
             ->latest('id')
-            ->paginate(9);
+            ->paginate(9)->withQueryString();
 
-        return view('recruiter.applications.index', [
-            'applications' => $applications,
+        return Inertia::render('Applications/Index', [
+            'applications' => $applications->through(PageData::application(...)),
             'counts' => $counts,
             'activeStatus' => $activeStatus,
         ]);
     }
 
-    public function show(Application $application): View
+    public function show(Application $application): Response
     {
         Gate::authorize('view', $application);
 
         $application->load(['candidateProfile.user', 'job']);
 
-        return view('recruiter.applications.show', [
-            'application' => $application,
+        return Inertia::render('Applications/Show', [
+            'application' => PageData::application($application),
         ]);
     }
 
