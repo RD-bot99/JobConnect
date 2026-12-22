@@ -1,0 +1,53 @@
+@import 'tailwindcss' source('../js');
+@theme {
+    --color-ink: #0b1026;
+    --color-action: #5146e5;
+}
+body {
+    @apply bg-slate-50 text-ink antialiased;
+}
+@layer components {
+    .brand {
+        @apply flex flex-col justify-between text-action lg:min-h-[36rem] lg:rounded-3xl lg:p-12 lg:text-white;
+    }
+    @media (min-width: 64rem) {
+        .brand {
+            background:
+                radial-gradient(ellipse at 90% 0%, #7660ed, transparent 64%),
+                linear-gradient(145deg, #30277c, #0b1026);
+        }
+    }
+    a {
+        @apply font-semibold hover:underline;
+    }
+    .brand + section a {
+        @apply text-indigo-700;
+    }
+    :focus-visible {
+        @apply outline-2 outline-offset-4 outline-indigo-500;
+    }
+    label,
+    legend {
+        @apply mb-1.5 block text-sm font-semibold;
+    }
+    input {
+        @apply accent-action;
+    }
+    input:not([type='checkbox'], [type='radio']) {
+        @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 aria-invalid:border-rose-700;
+    }
+    .choice {
+        @apply flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white py-3 has-checked:border-action has-checked:bg-indigo-50 has-checked:text-indigo-800;
+    }
+    button {
+        @apply flex cursor-pointer items-center justify-center gap-3 rounded-xl bg-action p-3 font-semibold text-white shadow-lg shadow-indigo-200 hover:bg-indigo-700 disabled:cursor-wait disabled:opacity-70 motion-safe:transition;
+    }
+    [role='alert'] {
+        @apply my-2 text-sm text-rose-800;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .animate-spin {
+        animation: none;
+    }
+}

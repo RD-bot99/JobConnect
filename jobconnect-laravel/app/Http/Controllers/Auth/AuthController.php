@@ -13,13 +13,18 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class AuthController extends Controller
 {
-    public function showLogin(): View
+    public function showLogin(Request $request): Response
     {
-        return view('auth.login');
+        if ($id = $request->integer('offre')) {
+            $request->session()->put('url.intended', route('jobs.show', $id));
+        }
+
+        return Inertia::render('Auth/Login');
     }
 
     public function login(LoginRequest $request): RedirectResponse
@@ -62,9 +67,9 @@ class AuthController extends Controller
             ->with('success', 'Connexion réussie.');
     }
 
-    public function showRegister(): View
+    public function showRegister(): Response
     {
-        return view('auth.register');
+        return Inertia::render('Auth/Register');
     }
 
     public function register(RegisterRequest $request): RedirectResponse

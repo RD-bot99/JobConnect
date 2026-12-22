@@ -6,6 +6,16 @@ use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 
 abstract class TestCase extends BaseTestCase
 {
+    public function createApplication()
+    {
+        $app = parent::createApplication();
+        if ($app['db']->connection()->getDatabaseName() !== 'jobconnect_test') {
+            throw new \RuntimeException('Base de test requise : jobconnect_test');
+        }
+
+        return $app;
+    }
+
     protected function setUp(): void
     {
         $testPassword = bin2hex(random_bytes(32));
@@ -17,5 +27,7 @@ abstract class TestCase extends BaseTestCase
         $_SERVER['DEMO_ACCOUNT_PASSWORD'] = $testPassword;
 
         parent::setUp();
+        $this->withoutVite();
+        \Illuminate\Support\Facades\Storage::fake('local');
     }
 }
