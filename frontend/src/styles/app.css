@@ -1,4 +1,4 @@
-@import 'tailwindcss' source('../js');
+@import 'tailwindcss' source('../');
 @theme {
     --color-ink: #0b1026;
     --color-action: #5146e5;

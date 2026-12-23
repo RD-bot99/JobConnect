@@ -12,7 +12,7 @@ changements ont été publiés sur GitHub.
 
 ## Application Laravel
 
-- L'application Laravel exécutable se trouve dans `jobconnect-laravel/`.
+- L'application Laravel exécutable se trouve dans `backend/`.
 - Les sources du projet ont été intégrées avec les migrations, les seeders,
   les vues et les ressources statiques.
 - Le lancement local se fait avec `php artisan serve` à l'adresse
@@ -57,7 +57,7 @@ changements ont été publiés sur GitHub.
 ## Comptes et parcours testés
 
 Les comptes candidats et recruteurs de démonstration sont ceux indiqués dans
-le [README](./README.md). Leurs mots de passe et celui de l'administrateur sont
+le [README](../README.md). Leurs mots de passe et celui de l'administrateur sont
 configurés uniquement dans le `.env` local, ignoré par Git.
 
 Les tests vérifient notamment :
@@ -84,8 +84,8 @@ fichiers PHP (`php -l`) et la validité de `composer.json`
 
 ## Documentation et publication
 
-- Le [README principal](./README.md) et le
-  [guide de migration](./laravel-port/README_MIGRATION.md) indiquent maintenant
+- Le [README principal](../README.md) et le
+  [guide de migration](../legacy/laravel-port/README_MIGRATION.md) indiquent maintenant
   MySQL Community Server 8.0+ comme prérequis, sans proposer MariaDB.
 - Le commit `f1cb64c` contient l'application Laravel exécutable.
 - Le commit `9fb9e89` met à jour la documentation pour MySQL 8.
@@ -94,4 +94,4 @@ fichiers PHP (`php -l`) et la validité de `composer.json`
   dans le dépôt ; le `.env` est ignoré par Git.
 
 Pour les commandes d'installation, de migration, de lancement et de tests,
-consultez le [README principal](./README.md).
+consultez le [README principal](../README.md).

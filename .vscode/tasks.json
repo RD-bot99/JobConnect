@@ -12,7 +12,7 @@
 				"--port=8000"
 			],
 			"options": {
-				"cwd": "${workspaceFolder}\\jobconnect-laravel"
+				"cwd": "${workspaceFolder}\\backend"
 			},
 			"isBackground": true,
 			"problemMatcher": []

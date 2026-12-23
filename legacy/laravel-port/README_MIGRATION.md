@@ -2,15 +2,15 @@
 
 ## Application active
 
-L’application exécutable est dans [`jobconnect-laravel/`](../jobconnect-laravel/).
-Le dossier `laravel-port/` est une archive du portage : ne copiez pas ses
+L’application exécutable est dans [`backend/`](../../backend/).
+Le dossier `legacy/laravel-port/` est une archive du portage : ne copiez pas ses
 fichiers par-dessus l’application active et ne supprimez pas de migrations pour
 la démarrer. Les prérequis et commandes de base sont aussi décrits dans le
-[`README.md`](../README.md) à la racine.
+[`README.md`](../../README.md) à la racine.
 
 Versions vérifiées dans le projet :
 
-- Laravel `^13.17` et PHP `^8.3` requis par [`composer.json`](../jobconnect-laravel/composer.json) ;
+- Laravel `^13.17` et PHP `^8.3` requis par [`composer.json`](../../backend/composer.json) ;
 - PHP 8.5 et MySQL Community Server 8.0.40 dans l’environnement local vérifié ;
 - Blade et les fichiers CSS/JavaScript servis depuis `public/` ; Vite n’est pas requis pour lancer Laravel.
 
@@ -38,20 +38,20 @@ Les compétences ne sont pas normalisées : aucune table `skills`,
 toujours les migrations et la base courante avant de documenter une évolution.
 
 Les migrations actives se trouvent dans
-[`jobconnect-laravel/database/migrations/`](../jobconnect-laravel/database/migrations/).
+[`backend/database/migrations/`](../../backend/database/migrations/).
 Ne les supprimez pas et ne modifiez pas le schéma sans besoin confirmé.
 
 ## Configuration locale
 
 La base applicative est `jobconnect` ; les tests utilisent la base distincte
 `jobconnect_test`. Les identifiants locaux sont configurés dans
-`jobconnect-laravel/.env`, qui est ignoré par Git. Ne copiez pas de mot de passe
+`backend/.env`, qui est ignoré par Git. Ne copiez pas de mot de passe
 ou de donnée personnelle dans ce guide ou dans le dépôt.
 
 Depuis PowerShell, dans la racine du dépôt :
 
 ```powershell
-Set-Location .\jobconnect-laravel
+Set-Location .\backend
 composer install
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
@@ -111,5 +111,5 @@ La suite utilise `RefreshDatabase` : vérifiez que `DB_DATABASE` correspond à
 `jobconnect`; ne dirigez jamais les tests vers la base applicative.
 
 Les tests et contrôleurs de l’application active sont dans
-[`jobconnect-laravel/tests/`](../jobconnect-laravel/tests/) et
-[`jobconnect-laravel/app/`](../jobconnect-laravel/app/).
+[`backend/tests/`](../../backend/tests/) et
+[`backend/app/`](../../backend/app/).

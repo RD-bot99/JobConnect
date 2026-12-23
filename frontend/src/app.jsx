@@ -1,9 +1,9 @@
 import { createInertiaApp } from '@inertiajs/react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/plus-jakarta-sans'
-import '../css/app.css'
-import '../css/home.css'
-import '../css/workspace.css'
+import './styles/app.css'
+import './styles/home.css'
+import './styles/workspace.css'
 
 const pages = import.meta.glob('./pages/**/*.jsx')
 

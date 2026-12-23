@@ -1,7 +1,7 @@
 @echo off
 setlocal
 
-set "APP_DIR=%~dp0jobconnect-laravel"
+set "APP_DIR=%~dp0backend"
 
 if not exist "%APP_DIR%\artisan" (
     echo Erreur : le fichier artisan est introuvable dans "%APP_DIR%".

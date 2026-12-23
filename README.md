@@ -1,12 +1,17 @@
 # JobConnect
 
-JobConnect est une application Laravel de recrutement pour les candidats, les
-recruteurs et les administrateurs. Le projet Laravel exécutable se trouve dans
-[`jobconnect-laravel`](./jobconnect-laravel).
+JobConnect réunit candidats et recruteurs au sein d’une application Laravel avec une interface React et Inertia.
 
-L’interface utilise React, Inertia, Tailwind CSS et Vite. Laravel gère les
-sessions, les rôles et la validation des formulaires. Le [guide frontend](./jobconnect-laravel/FRONTEND.md)
-présente les composants, les filtres et les tests navigateur.
+## Organisation
+
+| Dossier | Contenu |
+|---|---|
+| [frontend](./frontend/README.md) | React, composants, pages, styles Tailwind, Vite et tests navigateur |
+| [backend](./backend/README.md) | Laravel, routes, authentification, autorisations, modèles, migrations, stockage privé et tests PHP |
+| [docs](./docs) | Rapport et captures de démonstration |
+| [legacy](./legacy) | Ancien prototype JavaScript, portage intermédiaire et anciennes vues Blade conservés pour référence |
+
+Vite compile les fichiers de `frontend/src/` dans `backend/public/build/`. Laravel sert toute l’application. Les comptes et les sessions restent gérés par Laravel.
 
 ## Aperçus
 
@@ -14,12 +19,12 @@ Ces captures utilisent les données de démonstration de `jobconnect_test`.
 
 | Écran | Ordinateur | Mobile |
 |---|---|---|
-| Accueil | [1440 px](./accueil-1440.png) | [375 px](./accueil-375.png) |
-| Offres | [1440 px](./offres-1440.png) | [375 px](./offres-375.png) |
-| Candidat | [1440 px](./candidate-1440.png) | [375 px](./candidate-375.png) |
-| Recruteur | [1440 px](./recruiter-1440.png) | [375 px](./recruiter-375.png) |
-| Administration | [1440 px](./admin-1440.png) | [375 px](./admin-375.png) |
-| Utilisateurs | [1440 px](./utilisateurs-1440.png) | [375 px](./utilisateurs-375.png) |
+| Accueil | [1440 px](./docs/screenshots/accueil-1440.png) | [375 px](./docs/screenshots/accueil-375.png) |
+| Offres | [1440 px](./docs/screenshots/offres-1440.png) | [375 px](./docs/screenshots/offres-375.png) |
+| Candidat | [1440 px](./docs/screenshots/candidate-1440.png) | [375 px](./docs/screenshots/candidate-375.png) |
+| Recruteur | [1440 px](./docs/screenshots/recruiter-1440.png) | [375 px](./docs/screenshots/recruiter-375.png) |
+| Administration | [1440 px](./docs/screenshots/admin-1440.png) | [375 px](./docs/screenshots/admin-375.png) |
+| Utilisateurs | [1440 px](./docs/screenshots/utilisateurs-1440.png) | [375 px](./docs/screenshots/utilisateurs-375.png) |
 
 ## Prérequis
 
@@ -33,10 +38,10 @@ Ces captures utilisent les données de démonstration de `jobconnect_test`.
 Depuis la racine du dépôt, dans PowerShell :
 
 ```powershell
-Set-Location .\jobconnect-laravel
+npm --prefix frontend ci
+npm --prefix frontend run build
+Set-Location .\backend
 composer install
-npm ci
-npm run build
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
@@ -68,7 +73,7 @@ php artisan db:seed
 php artisan serve
 ```
 
-Ouvrez <http://127.0.0.1:8000>.
+Ouvrez <http://127.0.0.1:8000>. Après installation, le lanceur Windows reste disponible à la racine. Pour le développement React, exécutez `npm --prefix frontend run dev` dans un second terminal à la racine.
 
 ## Comptes de démonstration
 
@@ -94,10 +99,10 @@ production.
 ## Tests
 
 ```powershell
-Set-Location .\jobconnect-laravel
+Set-Location .\backend
 php artisan test
 ```
 
 La suite utilise `jobconnect_test` et reprend les paramètres MySQL de `.env`.
 Pour le guide d’exploitation et de migration sécurisé, consultez
-[`laravel-port/README_MIGRATION.md`](./laravel-port/README_MIGRATION.md).
+[`laravel-port/README_MIGRATION.md`](./legacy/laravel-port/README_MIGRATION.md).

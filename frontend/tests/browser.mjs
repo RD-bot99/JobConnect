@@ -5,6 +5,9 @@ import { readFileSync, readdirSync, mkdirSync, mkdtempSync, existsSync } from 'n
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { randomUUID } from 'node:crypto'
+import { fileURLToPath } from 'node:url'
+
+process.chdir(fileURLToPath(new URL('../../backend/', import.meta.url)))
 
 const storage = mkdtempSync(join(tmpdir(), 'jobconnect-e2e-'))
 for (const path of ['framework/sessions', 'framework/views', 'framework/cache', 'logs', 'app/private']) {
@@ -67,7 +70,7 @@ try {
             const actual = await page.evaluate(() => document.documentElement.scrollWidth)
             if (actual > width) failures.push([page.url(), width, actual])
             if (shot && [375, 1440].includes(width) && process.env.JC_SCREENSHOTS) {
-                await page.screenshot({ path: '../' + shot + '-' + width + '.png', fullPage: true })
+                await page.screenshot({ path: '../docs/screenshots/' + shot + '-' + width + '.png', fullPage: true })
             }
         }
         console.log('OK', new URL(page.url()).pathname)
