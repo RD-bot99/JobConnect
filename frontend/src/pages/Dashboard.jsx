@@ -4,22 +4,9 @@ import { ApplicationRows, JobRows, UserRows } from '../components/Management'
 import { Button } from '../components/UI'
 import { ArrowUpRight } from 'lucide-react'
 
-const metrics = {
-    total: 'Candidatures',
-    pending: 'En attente',
-    accepted: 'Acceptées',
-    rejected: 'Refusées',
-    published: 'Offres publiées',
-    closed: 'Offres fermées',
-    total_applications: 'Dossiers reçus',
-    pending_applications: 'En attente',
-    users: 'Utilisateurs',
-    candidates: 'Candidats',
-    recruiters: 'Recruteurs',
-    total_jobs: 'Offres',
-    published_jobs: 'Offres publiées',
-    applications: 'Candidatures',
-}
+import StatCard from '../components/StatCard'
+import Aurora from '../components/Aurora'
+import RecentApplications from '../components/RecentApplications'
 
 function Section({ title, url, children }) {
     return (
@@ -36,6 +23,7 @@ function Section({ title, url, children }) {
 export default function Dashboard({
     auth,
     profile,
+    companyProfile,
     counts,
     stats,
     recentJobs,
@@ -47,9 +35,14 @@ export default function Dashboard({
     return (
         <Workspace title="Tableau de bord">
             <section className="welcome">
+                <Aurora />
                 <div>
-                    <small>Vue d’ensemble</small>
+                    <small>
+                        {companyProfile?.company_name ||
+                            (user.role === 'admin' ? 'Administration' : 'Mon parcours')}
+                    </small>
                     <h2>Bonjour, {user.name}</h2>
+                    {companyProfile && <a href="/recruiter/entreprise">Gérer la fiche entreprise →</a>}
                 </div>
                 <Button
                     variant="light"
@@ -72,13 +65,15 @@ export default function Dashboard({
             </section>
             <div className="metrics">
                 {Object.entries(stats || counts).map(([key, value]) => (
-                    <div key={key}>
-                        <span>{metrics[key]}</span>
-                        <strong>{value}</strong>
-                    </div>
+                    <StatCard key={key} metric={key} value={value} />
                 ))}
             </div>
             {profile && <Completion values={{ ...profile, name: user.name }} />}
+            {companyProfile && (
+                <Section title="Dernières candidatures reçues" url="/recruiter/candidatures">
+                    <RecentApplications />
+                </Section>
+            )}
             {recentApplications && (
                 <Section title="Dernières candidatures" url={base + '/candidatures'}>
                     <ApplicationRows applications={recentApplications} />

@@ -1,0 +1,324 @@
+.home:not(.publicPage) {
+    background: var(--surface);
+}
+.home .hero,
+.desk .story,
+.desk .welcome,
+.searchBanner,
+.editorIntro {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--sky);
+    color: white;
+}
+.home .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #10172a 0%, #10172a88 42%, transparent 76%);
+    z-index: -1;
+}
+.hero .aurora {
+    right: -6%;
+    z-index: -2;
+}
+.hero .wrap {
+    padding-block: clamp(48px, 5vw, 92px);
+}
+.home .hero em {
+    color: #c6c3ff;
+}
+.hero p,
+.hero .shortcuts {
+    color: #dbe4ff;
+}
+.hero .shortcuts a,
+.hero .count {
+    color: white;
+    background: #ffffff10;
+    border-color: #ffffff47;
+}
+.hero .shortcuts a:hover {
+    background: #ffffff29;
+    color: white;
+}
+.hero .count i {
+    background: #67e8f9;
+    box-shadow: 0 0 12px #06b6d4;
+}
+.hero form {
+    color: var(--color-ink);
+}
+.btn.primary,
+.authPage button[type='submit'] {
+    background: var(--accent);
+}
+.desk .story .aurora {
+    width: 50%;
+}
+@media (max-width: 920px) {
+    .home .hero::after {
+        background: #10172a70;
+    }
+    .hero .aurora {
+        width: 80%;
+        right: -28%;
+    }
+    .desk .story .aurora {
+        opacity: 0.32;
+    }
+}
+@media (max-width: 700px) {
+    .hero .wrap {
+        padding-block: 36px;
+    }
+    .hero .aurora {
+        width: 100%;
+        opacity: 0.6;
+    }
+}
+.authPage {
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: radial-gradient(ellipse at 15% 5%, #e5e6ff, transparent 56%), var(--surface);
+    align-items: center;
+}
+.authFields {
+    width: min(88%, 480px);
+    margin: 32px auto;
+}
+.authField label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.authField svg {
+    color: var(--color-action);
+}
+.authPage .brand {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 18px;
+    border-radius: 30px;
+    background: var(--sky);
+    isolation: isolate;
+    position: relative;
+    overflow: hidden;
+    align-self: stretch;
+    justify-content: space-between;
+}
+.authPage .aurora {
+    width: 105%;
+    height: 77%;
+    top: 2%;
+    mask-image: linear-gradient(transparent, black 22%, black 70%, transparent);
+}
+.authPage .brand > div {
+    max-width: 570px;
+}
+.authFields [role='alert'] {
+    background: #ffe7ef;
+    padding: 9px 14px;
+    border-radius: 10px;
+}
+.authFields button {
+    min-height: 50px;
+}
+.authFields .choice {
+    min-width: 0;
+    padding-inline: 5px;
+}
+:is(.desk, .authFields) :is(input:not([type='checkbox'], [type='radio']), select, textarea):focus {
+    border-color: var(--color-action);
+    box-shadow: 0 0 0 4px #4f46e51a;
+    outline: none;
+}
+@media (max-width: 1023px) {
+    .authPage {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: center;
+    }
+    .authPage .brand {
+        grid-column: 1;
+        width: min(90%, 490px);
+        margin: 20px auto 0;
+        padding: 25px;
+        border-radius: var(--radius);
+    }
+    .authPage .wordmark,
+    .authPage .wordmark span {
+        color: white;
+    }
+    .authPage .aurora {
+        width: 60%;
+        height: 100%;
+        mask-image: linear-gradient(90deg, transparent, black);
+    }
+}
+@media (max-width: 760px) {
+    .desk .story {
+        padding-bottom: 26px;
+    }
+}
+.editFlow {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: minmax(0, 1fr);
+}
+.editorIntro {
+    border-radius: var(--radius);
+    padding: var(--space);
+}
+.editorIntro .aurora {
+    opacity: 0.48;
+}
+.editorIntro span {
+    font-size: 13px;
+    color: #ddd6fe;
+}
+.desk .editorIntro h2 {
+    margin-block: 8px;
+}
+.editFlow .editor {
+    gap: 18px;
+}
+.editFlow .sheet,
+.desk .completion {
+    box-shadow: var(--depth);
+}
+.editFlow .sheet h2 {
+    font-size: 19px;
+}
+.editFlow .actions {
+    justify-content: flex-end;
+}
+.editor span[role='alert'] {
+    display: block;
+}
+.desk .upload {
+    background: linear-gradient(120deg, #eef2ff, #ecfeff);
+    border-color: #8074da;
+}
+.upload:focus-within {
+    outline: 2px solid var(--color-action);
+}
+.desk .upload svg {
+    color: var(--color-action);
+}
+@media (max-width: 600px) {
+    .editFlow .actions > * {
+        width: 100%;
+    }
+}
+.workspace aside {
+    background: linear-gradient(160deg, #10172a 38%, #172554);
+}
+aside .side .wordmark,
+aside .side :is(a:not(.wordmark), button) {
+    color: #e1e8ff;
+}
+aside .side .wordmark span,
+aside .side small {
+    color: #bbb8ff;
+}
+aside .side :is(a:not(.wordmark), button):hover {
+    background: #ffffff18;
+    color: white;
+}
+aside .side a[aria-current='page']:not(.wordmark) {
+    background: var(--accent);
+    color: white;
+}
+.desk .welcome .aurora {
+    opacity: 0.6;
+}
+.desk .welcome a:not(.btn) {
+    color: #e1ebff;
+    display: inline-block;
+    margin-top: 12px;
+}
+.desk .metrics .statCard {
+    --stat: #4338ca;
+    background:
+        radial-gradient(ellipse at 97% 0, color-mix(in srgb, var(--stat) 13%, transparent), transparent 70%),
+        white;
+    box-shadow: var(--depth);
+}
+.desk .metrics .teal {
+    --stat: #047568;
+}
+.desk .metrics .violet {
+    --stat: #7335cf;
+}
+.desk .metrics .rose {
+    --stat: #b42357;
+}
+.desk .statCard :is(svg, strong) {
+    color: var(--stat);
+}
+.statCard span {
+    flex: 1;
+}
+.desk .completion {
+    background: linear-gradient(110deg, white, #eceeff);
+}
+.desk progress::-webkit-progress-value {
+    background: var(--accent);
+}
+.records th {
+    background: #e9edfc;
+    color: var(--night);
+}
+.records tbody tr:hover {
+    background: #f2f4ff;
+}
+.records .actions {
+    gap: 10px 16px;
+}
+.records td:first-child {
+    font-weight: 650;
+}
+.records .textAction {
+    padding-block: 6px;
+}
+.tabs a[aria-current] {
+    background: var(--night);
+    color: white;
+}
+.tabs a[aria-current] b {
+    color: #bedfff;
+}
+@media (min-width: 761px) {
+    .records {
+        box-shadow: var(--depth);
+        overflow-x: auto;
+    }
+}
+@media (max-width: 760px) {
+    .welcome .aurora {
+        width: 84%;
+    }
+    .desk .welcome .aurora {
+        opacity: 0.3;
+    }
+    .records .actions {
+        gap: 4px 14px;
+    }
+    .records .actions > * {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+    }
+}
+.side button,
+.side a {
+    transition: background var(--ease);
+}
+.results .panel {
+    scroll-margin-block: 108px 16px;
+}
+.authFields .choice {
+    text-align: center;
+}

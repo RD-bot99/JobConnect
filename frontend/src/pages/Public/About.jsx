@@ -1,12 +1,12 @@
 import Workspace from '../../components/Workspace'
 import { Button } from '../../components/UI'
-import Landscape from '../../components/Landscape'
+import Aurora from '../../components/Aurora'
 
 export default function About({ jobsUrl, auth, urls, dashboardUrl }) {
     return (
         <Workspace guest title="À propos de JobConnect">
             <section className="story">
-                <Landscape />
+                <Aurora />
                 <h2>Des rencontres professionnelles plus simples au Maroc.</h2>
                 <p>
                     JobConnect réunit les personnes qui cherchent un poste et les équipes qui recrutent.

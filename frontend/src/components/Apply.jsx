@@ -23,12 +23,18 @@ export default function Apply({ job }) {
                     name="cv"
                     type="file"
                     required
+                    aria-invalid={!!(tooLarge || form.errors.cv)}
                     accept=".pdf,application/pdf"
                     onChange={(e) => {
                         form.clearErrors('cv')
                         form.setData('cv', e.target.files[0] || null)
                     }}
                 />
+                {form.data.cv && (
+                    <small>
+                        {form.data.cv.name} · {Math.ceil(form.data.cv.size / 1024)} Ko
+                    </small>
+                )}
             </label>
             {(tooLarge || form.errors.cv) && (
                 <p role="alert">{tooLarge ? 'Le PDF dépasse 5 Mo.' : form.errors.cv}</p>

@@ -11,11 +11,15 @@ export default function PublicHeader() {
             <a aria-current={location.pathname === '/' ? 'page' : undefined} href={urls.home}>
                 Accueil
             </a>
-            <a href={jobsUrl}>Offres d’emploi</a>
+            <a aria-current={location.pathname.startsWith('/offres') ? 'page' : undefined} href={jobsUrl}>
+                Offres d’emploi
+            </a>
             <a href="/#recruteurs" onClick={() => setOpen(false)}>
                 Recruteurs
             </a>
-            <a href={aboutUrl}>À propos</a>
+            <a aria-current={location.pathname === '/a-propos' ? 'page' : undefined} href={aboutUrl}>
+                À propos
+            </a>
         </>
     )
     const account = auth.user ? (

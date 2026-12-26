@@ -1,16 +1,43 @@
 import Workspace from '../../components/Workspace'
 import { EditForm } from '../../components/Forms'
+import Aurora from '../../components/Aurora'
+
+function OfferPreview({ data }) {
+    return (
+        <div className="editorIntro">
+            <Aurora />
+            <span>Aperçu de l’offre</span>
+            <h2>{data.title.trim() || 'Intitulé du poste'}</h2>
+            <p>{[data.city, data.contract_type, data.salary].filter(Boolean).join(' · ')}</p>
+        </div>
+    )
+}
 
 export default function Edit({ job, contracts }) {
-    const fields = [
-        ['title', 'Intitulé du poste'],
-        ['city', 'Ville'],
-        ['contract_type', 'Contrat', contracts],
-        ['salary', 'Rémunération', 'text', true],
-        ['publication_date', 'Date de publication', 'date'],
-        ['deadline', 'Date limite', 'date'],
-        ['description', 'Description du poste', 'textarea'],
-        ['requirements', 'Profil recherché', 'textarea'],
+    const groups = [
+        {
+            title: 'Informations générales',
+            fields: [
+                ['title', 'Intitulé du poste'],
+                ['city', 'Ville'],
+                ['contract_type', 'Contrat', contracts],
+                ['salary', 'Rémunération', 'text', true],
+            ],
+        },
+        {
+            title: 'Publication',
+            fields: [
+                ['publication_date', 'Date de publication', 'date'],
+                ['deadline', 'Date limite', 'date'],
+            ],
+        },
+        {
+            title: 'Contenu de l’offre',
+            fields: [
+                ['description', 'Description du poste', 'textarea'],
+                ['requirements', 'Profil recherché', 'textarea'],
+            ],
+        },
     ]
     return (
         <Workspace
@@ -18,7 +45,9 @@ export default function Edit({ job, contracts }) {
             action={<a href="/recruiter/offres">Mes offres</a>}
         >
             <EditForm
-                fields={fields}
+                groups={groups}
+                preview={(data) => <OfferPreview data={data} />}
+                cancel="/recruiter/offres"
                 initial={job || { contract_type: contracts[0] }}
                 create={!job}
                 target={'/recruiter/offres' + (job ? '/' + job.id : '')}

@@ -1,5 +1,14 @@
+import Aurora from './Aurora'
 import { Head, Link, useForm, usePage } from '@inertiajs/react'
-import { ArrowLeft, ArrowRight, BriefcaseBusiness, LoaderCircle, UserRound } from 'lucide-react'
+import {
+    ArrowLeft,
+    ArrowRight,
+    BriefcaseBusiness,
+    LoaderCircle,
+    UserRound,
+    Mail,
+    LockKeyhole,
+} from 'lucide-react'
 import { Brand } from './UI'
 
 export default function AuthForm({ register = false }) {
@@ -29,9 +38,12 @@ export default function AuthForm({ register = false }) {
     }
 
     function field(name, label, type, autoComplete) {
+        const Icon = type === 'email' ? Mail : type === 'password' ? LockKeyhole : UserRound
         return (
-            <div>
-                <label htmlFor={name}>{label}</label>
+            <div className="authField">
+                <label htmlFor={name}>
+                    <Icon size={16} aria-hidden /> {label}
+                </label>
                 <input
                     id={name}
                     name={name}
@@ -53,9 +65,10 @@ export default function AuthForm({ register = false }) {
     }
 
     return (
-        <main className="mx-auto grid min-h-dvh max-w-6xl items-center gap-10 px-5 py-8 lg:grid-cols-2">
+        <main className="authPage">
             <Head title={title} />
             <section className="brand">
+                <Aurora />
                 <Brand href={urls.home} />
                 <div className="hidden lg:block">
                     <p className="mb-5 text-sm font-semibold uppercase tracking-widest text-indigo-200">
@@ -68,7 +81,7 @@ export default function AuthForm({ register = false }) {
                     </p>
                 </div>
             </section>
-            <section className="mx-auto w-full max-w-md">
+            <section className="authFields">
                 <a href={urls.home} className="inline-flex items-center gap-2 text-sm">
                     <ArrowLeft size={16} />
                     Accueil

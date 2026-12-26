@@ -4,6 +4,8 @@ import '@fontsource-variable/plus-jakarta-sans'
 import './styles/app.css'
 import './styles/home.css'
 import './styles/workspace.css'
+import './styles/aurora.css'
+import './styles/offers.css'
 
 const pages = import.meta.glob('./pages/**/*.jsx')
 
@@ -13,5 +15,5 @@ createInertiaApp({
     setup({ el, App, props }) {
         createRoot(el).render(<App {...props} />)
     },
-    progress: { color: '#5146e5' },
+    progress: { color: '#4f46e5' },
 })

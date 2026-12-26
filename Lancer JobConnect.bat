@@ -23,6 +23,18 @@ if errorlevel 1 (
     exit /b 1
 )
 
+pushd "%APP_DIR%" >nul
+php artisan --version
+if errorlevel 1 (
+    echo.
+    echo Erreur : Laravel ne peut pas charger ses dependances.
+    echo Reinstallez-les avec "composer install" dans le dossier backend.
+    popd
+    pause
+    exit /b 1
+)
+popd
+
 echo Demarrage du serveur local JobConnect sur http://127.0.0.1:8000
 echo Verifiez que le serveur MySQL local est demarre.
 start "JobConnect - serveur local" /D "%APP_DIR%" cmd /k "php artisan serve --host=127.0.0.1 --port=8000"

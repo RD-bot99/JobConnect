@@ -55,8 +55,20 @@ try {
     const page = await browser.newPage({ acceptDownloads: true })
     page.setDefaultTimeout(20000)
     page.on('pageerror', (error) => failures.push(error.message))
+    page.on('console', (message) => {
+        // Les erreurs HTTP sont contrôlées ci-dessous avec les en-têtes de la réponse.
+        if (message.text().startsWith('Failed to load resource: the server responded with a status of '))
+            return
+        if (message.type() === 'error') failures.push(message.text())
+    })
     page.on('response', (res) => {
-        if (res.status() >= 500) failures.push(res.url())
+        if (
+            res.status() === 409 &&
+            res.headers()['x-inertia-location'] &&
+            res.url() === origin + '/connexion'
+        )
+            return
+        if (res.status() >= 400) failures.push([res.status(), res.url()])
     })
     async function inspect(path, shot) {
         if (path) {
@@ -70,7 +82,9 @@ try {
             const actual = await page.evaluate(() => document.documentElement.scrollWidth)
             if (actual > width) failures.push([page.url(), width, actual])
             if (shot && [375, 1440].includes(width) && process.env.JC_SCREENSHOTS) {
-                await page.screenshot({ path: '../docs/screenshots/' + shot + '-' + width + '.png', fullPage: true })
+                const folder = process.env.JC_SCREENSHOT_DIR || '../docs/screenshots'
+                mkdirSync(folder, { recursive: true })
+                await page.screenshot({ path: join(folder, shot + '-' + width + '.png'), fullPage: true })
             }
         }
         console.log('OK', new URL(page.url()).pathname)
@@ -82,6 +96,10 @@ try {
         await page.fill('#password', password)
         await page.click('button[type=submit]')
         await page.waitForURL('**/' + role + '/dashboard')
+        if (role === 'recruiter')
+            await page.waitForSelector(
+                '.desk section:has(a[href="/recruiter/candidatures"]) :is(.records, .empty)',
+            )
         await inspect(null, role)
     }
     async function follow(selector) {
@@ -90,18 +108,47 @@ try {
     }
     await inspect('/', 'accueil')
     await inspect('/a-propos')
+    await inspect('/connexion', 'connexion')
+    await inspect('/inscription', 'inscription')
     await inspect('/offres', 'offres')
+    const cards = page.locator('.results .panel')
+    const second = cards.nth(1)
+    const secondTitle = await second.locator('h3').innerText()
+    await second.locator('a').click()
+    assert.equal(await page.locator('.preview h2').innerText(), secondTitle)
+    await second.locator('.bookmark').click()
+    await page.reload()
+    await page.locator('.heading .saveAction').click()
+    await page.waitForSelector('.results .panel:only-of-type')
+    assert.equal(await cards.count(), 1)
+    await page.locator('.heading .saveAction').click()
+    await page.setViewportSize({ width: 375, height: 830 })
+    await second.locator('a').click()
+    await page.waitForSelector('.preview .backResults')
+    assert.equal(await page.locator('.preview h2').innerText(), secondTitle)
+    await page.click('.backResults')
+    await page.waitForSelector('.results')
     await follow('.panel a')
+    await inspect('/offres?city=Rabat&contract=CDI')
+    assert(await cards.count())
+    for (const card of await cards.all()) {
+        assert.match(await card.innerText(), /Rabat/)
+        assert.match(await card.innerText(), /CDI/)
+    }
+    await inspect('/offres?query=' + randomUUID())
+    await page.waitForSelector('.results .empty')
     await login('rh@atlas.ma', 'recruiter')
     await inspect('/recruiter/entreprise')
-    await page.click('.editor button[type=submit]')
+    await page.click('.editFlow button[type=submit]')
     await page.waitForSelector('.notice.success')
     await inspect('/recruiter/offres')
     await follow('td a')
     await follow('a[href$="/modifier"]')
-    await page.click('.editor button[type=submit]')
+    await page.click('.editFlow button[type=submit]')
     await page.waitForURL('**/recruiter/offres')
-    await inspect('/recruiter/offres/nouvelle')
+    await inspect('/recruiter/offres/nouvelle', 'creation')
+    await page.fill('[name=title]', 'Aperçu')
+    assert.equal(await page.locator('.editorIntro h2').innerText(), 'Aperçu')
     const title = 'Responsable des opérations'
     for (const [name, value] of Object.entries({
         title,
@@ -113,13 +160,13 @@ try {
     })) {
         await page.fill('[name=' + name + ']', value)
     }
-    await page.click('.editor button[type=submit]')
+    await page.click('.editFlow button[type=submit]')
     await page.waitForURL('**/recruiter/offres')
     const jobPath = await page.getByText(title, { exact: true }).first().getAttribute('href')
     await login('yasmine@jobconnect.ma', 'candidate')
     await inspect('/candidate/profil')
     await inspect('/candidate/profil/modifier')
-    await page.click('.editor button[type=submit]')
+    await page.click('.editFlow button[type=submit]')
     await page.waitForURL('**/candidate/profil')
     await inspect('/candidate/offres')
     await inspect(jobPath.replace('/recruiter', ''))
@@ -148,6 +195,16 @@ try {
     for (const label of ['Utilisateur', 'Actions'])
         assert(await page.locator('td[data-label="' + label + '"]').count())
     await follow('td a')
+    await inspect('/admin/utilisateurs?query=yasmine%40jobconnect.ma')
+    await follow('td a')
+    for (const [action, status] of [
+        ['Suspendre', 'suspended'],
+        ['Réactiver', 'active'],
+    ]) {
+        await page.getByRole('button', { name: action, exact: true }).click()
+        await page.getByRole('button', { name: 'Confirmer' }).click()
+        await page.waitForSelector('.state.' + status)
+    }
     await inspect('/admin/offres')
     for (const label of ['Offre', 'Entreprise', 'Statut', 'Actions'])
         assert(await page.locator('td[data-label="' + label + '"]').count())

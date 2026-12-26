@@ -149,30 +149,6 @@ dialog.drawer {
 body:has(dialog[open]) {
     overflow: hidden;
 }
-.hero {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background: #f7f8ff;
-}
-.landscape {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    height: 100%;
-    width: 66%;
-    z-index: -2;
-}
-.hero:after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(90deg, #f8f9ff 15%, #f6f7ff 34%, #f6f7ffec 42%, transparent 65%);
-}
-.hero .wrap {
-    padding-block: clamp(65px, 5.8vw, 102px);
-}
 .count {
     width: max-content;
     background: #ffffffbc;
@@ -320,14 +296,6 @@ body:has(dialog[open]) {
     border-radius: 13px;
     font-size: 20px;
 }
-.panel:nth-child(2) .company span {
-    background: #d4f6ed;
-    color: #14614f;
-}
-.panel:nth-child(3) .company span {
-    background: #ffe9e3;
-    color: #963f25;
-}
 .home time {
     font-size: 12px;
     color: var(--muted);
@@ -371,13 +339,7 @@ body:has(dialog[open]) {
     width: 15px;
     height: 15px;
 }
-.panel p {
-    border-top: 1px solid var(--line);
-    padding-top: 16px;
-    margin-top: 20px;
-    font-size: 14px;
-    font-weight: 650;
-}
+
 .steps {
     border-top: 1px solid var(--line);
 }
@@ -450,9 +412,6 @@ body:has(dialog[open]) {
     .hero form {
         width: 85%;
     }
-    .hero:after {
-        background: linear-gradient(90deg, #f7f8ff 34%, #f7f8ffdf 50%, transparent 80%);
-    }
     .hero p {
         max-width: 420px;
     }
@@ -462,23 +421,10 @@ body:has(dialog[open]) {
     .panel {
         padding: 22px;
     }
-    .hero .wrap {
-        padding-block: 48px;
-    }
 }
 @media (max-width: 700px) {
     .wrap {
         width: 89%;
-    }
-    .hero .wrap {
-        padding: 34px 0 56vw;
-    }
-    .hero:after {
-        background: linear-gradient(#f7f8ff calc(100% - 59vw), transparent calc(100% - 36vw));
-    }
-    .landscape {
-        width: 110%;
-        height: 60vw;
     }
     .home h1 {
         font-size: clamp(29px, 9.3vw, 53px);

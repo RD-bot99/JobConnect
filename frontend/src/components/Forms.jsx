@@ -21,41 +21,71 @@ export function SearchBar({ search, name, value, placeholder }) {
     )
 }
 
-export function EditForm({ fields, initial, target, create = false, label = 'Enregistrer' }) {
+function Field({ field, form }) {
+    const [name, text, kind = 'text', optional = false] = field
+    const Tag = Array.isArray(kind) ? 'select' : kind === 'textarea' ? 'textarea' : 'input'
+    const error = form.errors[name]
+    return (
+        <label className={Tag === 'textarea' ? 'wide' : ''}>
+            {text}
+            {optional && ' (facultatif)'}
+            <Tag
+                name={name}
+                required={!optional}
+                value={form.data[name]}
+                aria-invalid={!!error}
+                aria-describedby={error ? name + '-error' : undefined}
+                type={Tag === 'input' ? kind : undefined}
+                onChange={(event) => form.setData(name, event.target.value)}
+            >
+                {Tag === 'select' ? kind.map((option) => <option key={option}>{option}</option>) : undefined}
+            </Tag>
+            {error && (
+                <span role="alert" id={name + '-error'}>
+                    {error}
+                </span>
+            )}
+        </label>
+    )
+}
+
+export function EditForm({
+    groups,
+    initial,
+    target,
+    cancel,
+    preview,
+    create = false,
+    label = 'Enregistrer',
+}) {
+    const fields = groups.flatMap((group) => group.fields)
     const form = useForm(Object.fromEntries(fields.map(([name]) => [name, initial[name] ?? ''])))
     function submit(event) {
         event.preventDefault()
         form.submit(create ? 'post' : 'put', target, {
-            onError: () => document.querySelector('[aria-invalid=true]')?.focus(),
+            onError: () =>
+                requestAnimationFrame(() => document.querySelector('[aria-invalid=true]')?.focus()),
         })
     }
     return (
-        <form className="sheet editor" onSubmit={submit}>
-            {fields.map(([name, text, kind = 'text', optional = false]) => {
-                const Tag = Array.isArray(kind) ? 'select' : kind === 'textarea' ? 'textarea' : 'input'
-                return (
-                    <label key={name} className={Tag === 'textarea' ? 'wide' : ''}>
-                        {text}
-                        {optional ? ' (facultatif)' : ''}
-                        <Tag
-                            name={name}
-                            required={!optional}
-                            value={form.data[name]}
-                            aria-invalid={!!form.errors[name]}
-                            type={Tag === 'input' ? kind : undefined}
-                            onChange={(event) => form.setData(name, event.target.value)}
-                        >
-                            {Tag === 'select'
-                                ? kind.map((option) => <option key={option}>{option}</option>)
-                                : undefined}
-                        </Tag>
-                        {form.errors[name] && <span role="alert">{form.errors[name]}</span>}
-                    </label>
-                )
-            })}
-            <div className="actions wide">
+        <form className="editFlow" onSubmit={submit} aria-busy={form.processing}>
+            {preview?.(form.data)}
+            {groups.map(({ title, fields }) => (
+                <section key={title} className="sheet" aria-label={title}>
+                    <h2>{title}</h2>
+                    <div className="editor">
+                        {fields.map((field) => (
+                            <Field key={field[0]} field={field} form={form} />
+                        ))}
+                    </div>
+                </section>
+            ))}
+            <div className="actions">
                 <Button type="submit" disabled={form.processing}>
                     {form.processing ? 'Enregistrement…' : label}
+                </Button>
+                <Button href={cancel} variant="quiet">
+                    Annuler
                 </Button>
             </div>
         </form>

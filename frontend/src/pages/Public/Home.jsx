@@ -2,7 +2,7 @@ import { Head, usePage } from '@inertiajs/react'
 import { ArrowRight, ArrowUpRight, Search, MapPin, FileUser, ListChecks, ScanSearch } from 'lucide-react'
 import { Brand, Button } from '../../components/UI'
 import PublicHeader from '../../components/PublicHeader'
-import Landscape from '../../components/Landscape'
+import Aurora from '../../components/Aurora'
 import JobCard from '../../components/JobCard'
 
 function SearchForm() {
@@ -53,7 +53,7 @@ export default function Home({
             {feedback.success && <p role="status">{feedback.success}</p>}
             <main>
                 <section className="hero">
-                    <Landscape />
+                    <Aurora />
                     <div className="wrap">
                         <span className="count">
                             <i />
