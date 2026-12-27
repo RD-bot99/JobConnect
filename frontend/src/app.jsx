@@ -6,6 +6,7 @@ import './styles/home.css'
 import './styles/workspace.css'
 import './styles/aurora.css'
 import './styles/offers.css'
+import './styles/theme.css'
 
 const pages = import.meta.glob('./pages/**/*.jsx')
 

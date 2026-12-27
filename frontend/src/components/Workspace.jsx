@@ -12,7 +12,7 @@ import {
     LogOut,
     Compass,
 } from 'lucide-react'
-import { Brand, Button, Modal } from './UI'
+import { Brand, Button, Modal, ThemeToggle } from './UI'
 import PublicHeader from './PublicHeader'
 
 const navigation = {
@@ -144,6 +144,7 @@ export default function Workspace({ title, caption, action, children, guest = fa
                     <span>{roles[user.role]}</span>
                     <strong>{user.name}</strong>
                     <b>{user.name[0]}</b>
+                    <ThemeToggle />
                 </div>
                 {content}
             </div>

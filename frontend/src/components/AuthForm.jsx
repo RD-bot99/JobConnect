@@ -9,7 +9,7 @@ import {
     Mail,
     LockKeyhole,
 } from 'lucide-react'
-import { Brand } from './UI'
+import { Brand, ThemeToggle } from './UI'
 
 export default function AuthForm({ register = false }) {
     const { urls, feedback } = usePage().props
@@ -82,6 +82,7 @@ export default function AuthForm({ register = false }) {
                 </div>
             </section>
             <section className="authFields">
+                <ThemeToggle />
                 <a href={urls.home} className="inline-flex items-center gap-2 text-sm">
                     <ArrowLeft size={16} />
                     Accueil

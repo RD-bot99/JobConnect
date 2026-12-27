@@ -1,5 +1,28 @@
-import { useRef, useId, useEffect } from 'react'
-import { X } from 'lucide-react'
+import { useState, useRef, useId, useEffect } from 'react'
+import { Moon, Sun, X } from 'lucide-react'
+
+export function ThemeToggle() {
+    const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
+    const label = dark ? 'Activer le mode clair' : 'Activer le mode sombre'
+    const Icon = dark ? Sun : Moon
+
+    function toggle() {
+        const theme = dark ? 'light' : 'dark'
+        document.documentElement.dataset.theme = theme
+        setDark(!dark)
+        try {
+            localStorage.setItem('jobconnect-theme', theme)
+        } catch {
+            // Le thème reste disponible lorsque le navigateur bloque le stockage local.
+        }
+    }
+
+    return (
+        <button type="button" className="themeToggle" onClick={toggle} title={label} aria-label={label}>
+            <Icon size={19} aria-hidden="true" />
+        </button>
+    )
+}
 
 export function Brand({ href }) {
     return (

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { usePage } from '@inertiajs/react'
 import { ArrowUpRight, Menu } from 'lucide-react'
-import { Brand, Button, Sidebar, Modal } from './UI'
+import { Brand, Button, Sidebar, Modal, ThemeToggle } from './UI'
 
 export default function PublicHeader() {
     const { urls, auth, jobsUrl, aboutUrl, dashboardUrl } = usePage().props
@@ -39,6 +39,7 @@ export default function PublicHeader() {
             <div className="wrap row">
                 <Brand href={urls.home} />
                 <nav aria-label="Navigation principale">{links}</nav>
+                <ThemeToggle />
                 <div className="account">{account}</div>
                 <Button
                     variant="quiet mobile"

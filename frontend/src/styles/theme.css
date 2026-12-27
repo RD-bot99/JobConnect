@@ -1,0 +1,97 @@
+.themeToggle {
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    flex: none;
+    border-radius: 50%;
+    background: #eef0ff;
+    color: #4338ca;
+    box-shadow: none;
+    padding: 0;
+    border: 1px solid #cdd3fa;
+}
+.themeToggle:hover { background: #dfe4ff; }
+.authFields .themeToggle { float: right; min-height: 40px; }
+@media (max-width: 1120px) {
+    .home header > .row nav, .account { display: none; }
+    .home header .mobile { display: flex; }
+    .home header .themeToggle { margin-left: auto; }
+}
+@media (max-width: 400px) {
+    .home header > .row, .bar { gap: 6px; }
+    .home header .wordmark { font-size: 19px; }
+    .bar > span { display: none; }
+}
+html[data-theme=dark] {
+    color-scheme: dark;
+    --surface: #0b1121;
+    --card: #161f35;
+    --line: #33415e;
+    --tint: #273254;
+    --muted: #bdc9e2;
+    --color-ink: #f1f5ff;
+    --color-action: #b6b0ff;
+    --depth: 0 8px 24px #0002;
+}
+[data-theme=dark] :is(.workspace, .home, .publicPage.home) {
+    --line: #33415e;
+    --tint: #273254;
+    --muted: #bdc9e2;
+    background: var(--surface);
+}
+[data-theme=dark] body {
+    background: var(--surface);
+    color: var(--color-ink);
+}
+[data-theme=dark] .themeToggle {
+    background: #2c3452;
+    color: #ffe49b;
+    border-color: #4b567a;
+}
+[data-theme=dark] :is(.home header, .bar) { background: #10182aed; }
+[data-theme=dark] :is(dialog, .sheet, .panel, .records, .finder, .empty, .btn.quiet,
+    .pager a, .tabs a, .saveAction, .backResults, .authFields .choice, .hero form) {
+    background: var(--card);
+    border-color: var(--line);
+}
+[data-theme=dark] :is(.desk, .authFields, .hero) :is(input:not([type=radio], [type=checkbox]), textarea, select) {
+    background: var(--card);
+    color: var(--color-ink);
+    border-color: #465777;
+}
+[data-theme=dark] input::placeholder { color: #bdc9e2; }
+[data-theme=dark] :is(.hero label, .side a:not(.wordmark), .side button,
+    .bookmark, .saveAction, .backResults, .records th) { color: var(--muted); }
+[data-theme=dark] :is(.records th, .records tbody tr:hover, .desk .upload, .skillList li,
+    .recordTitle svg, .authFields .choice:has(:checked), .bookmark:hover, .bookmark[aria-pressed=true]) {
+    background: var(--tint);
+    color: #d5d3ff;
+}
+[data-theme=dark] :is(.desk a:not(.btn), .desk .textAction, .authFields a, .authField svg) {
+    color: #bdbaff;
+}
+[data-theme=dark] .desk .danger, [data-theme=dark] .desk [role=alert]:not(.notice) { color: #ffa6bc; }
+[data-theme=dark] .desk .split .actions .textAction:last-of-type:not(:first-of-type),
+[data-theme=dark] .desk .split .actions .danger {
+    background: #48243a;
+    color: #ffb6c7;
+}
+[data-theme=dark] .desk .tabs a[aria-current],
+[data-theme=dark] .saveAction[aria-pressed=true] { background: var(--accent); color: white; }
+[data-theme=dark] .btn.light { color: #172554; }
+[data-theme=dark] button { box-shadow: none; }
+[data-theme=dark] button[type=submit] { background: var(--accent); }
+[data-theme=dark] .authPage { background: radial-gradient(ellipse at top left, #262554, var(--surface) 65%); }
+[data-theme=dark] .authFields [role=alert] { color: #ffc4d2; background: #48243a; }
+[data-theme=dark] :is(.desk .completion, .desk .preview.sheet, .panel:has([aria-current])) {
+    background: linear-gradient(125deg, var(--card), #282750);
+    border-color: #59528e;
+}
+[data-theme=dark] .desk .metrics .statCard {
+    background: radial-gradient(ellipse at top right, color-mix(in srgb, var(--stat) 28%, transparent), transparent 75%), var(--card);
+}
+[data-theme=dark] .desk .statCard :is(svg, strong) { color: color-mix(in srgb, var(--stat) 34%, white); }
+@media (max-width: 760px) {
+    [data-theme=dark] .records { background: transparent; }
+    [data-theme=dark] .records tr { background: var(--card); }
+}

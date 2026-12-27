@@ -96,6 +96,7 @@ export default function Home({
                 </section>
                 {sectors.length > 0 && (
                     <section className="wrap sectorList">
+                        <Aurora />
                         <h2>Explorer par secteur</h2>
                         <div>
                             {sectors.map(({ name, total }) => (
@@ -129,6 +130,7 @@ export default function Home({
                     </div>
                 </section>
                 <section id="recruteurs" className="wrap row">
+                    <Aurora />
                     <div>
                         <h2>Vous recrutez ?</h2>
                         <p>Publiez vos offres et gérez les candidatures de votre entreprise.</p>
@@ -142,7 +144,7 @@ export default function Home({
                     </Button>
                 </section>
             </main>
-            <footer className="wrap row">
+            <footer className="row landingFooter">
                 <Brand href={urls.home} />
                 <a href={aboutUrl}>À propos</a>
                 <a href={jobsUrl}>Offres d’emploi</a>

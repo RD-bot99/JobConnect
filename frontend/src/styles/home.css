@@ -340,14 +340,6 @@ body:has(dialog[open]) {
     height: 15px;
 }
 
-.steps {
-    border-top: 1px solid var(--line);
-}
-.steps svg {
-    color: var(--color-action);
-    width: 32px;
-    height: 32px;
-}
 .steps p,
 .home [role='status'] {
     color: var(--muted);
@@ -359,10 +351,6 @@ body:has(dialog[open]) {
     text-align: center;
 }
 #recruteurs {
-    background: radial-gradient(ellipse at bottom right, #5643d9, transparent 70%), #15143c;
-    color: white;
-    border-radius: 26px;
-    padding: 50px;
     scroll-margin-top: 100px;
 }
 #recruteurs p {
@@ -492,31 +480,89 @@ body:has(dialog[open]) {
     }
 }
 
-.sectorList {
-    padding-bottom: 48px;
+.sectorList, #recruteurs {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 26px;
+    padding: clamp(24px, 4vw, 54px);
+    background: var(--sky);
+    color: white;
+}
+.sectorList .aurora, #recruteurs .aurora {
+    opacity: 0.48;
 }
 .sectorList > div {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 24px;
+    margin-top: 28px;
 }
 .sectorList a {
     display: flex;
     align-items: center;
-    gap: 12px;
-    border: 1px solid var(--line);
-    padding: 12px 17px;
+    gap: 10px;
+    border: 1px solid #ffffff38;
+    flex: 1 1 195px;
+    background: #323565e6;
+    padding: 16px;
     border-radius: 16px;
     font-size: 14px;
     overflow-wrap: anywhere;
 }
-.sectorList a:hover {
-    background: var(--tint);
+.home .sectorList a:hover {
+    background: #4338ca;
+    color: white;
+    transform: translateY(-2px);
 }
 .sectorList b {
-    background: var(--tint);
-    color: #4536c9;
+    margin-left: auto;
+    background: #67e8f926;
+    color: #a5f3fc;
     border-radius: 9px;
     padding: 3px 9px;
 }
+.sectorList a svg { flex: none; }
+.steps {
+    border: 0;
+    counter-reset: step;
+}
+.steps .grid3 > div {
+    --tone: #4f46e5;
+    counter-increment: step;
+    padding: clamp(22px, 2.5vw, 34px);
+    border-radius: 24px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--tone) 16%, var(--surface)), var(--surface));
+    border: 1px solid color-mix(in srgb, var(--tone) 22%, transparent);
+}
+.steps .grid3 > div:nth-child(2) { --tone: #087f8c; }
+.steps .grid3 > div:nth-child(3) { --tone: #9333ea; }
+.steps .grid3 > div::before {
+    content: counter(step, decimal-leading-zero);
+    float: right;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    color: color-mix(in srgb, var(--tone) 50%, var(--color-ink));
+}
+.steps svg {
+    width: 50px;
+    height: 50px;
+    padding: 12px;
+    border-radius: 16px;
+    background: var(--tone);
+    color: white;
+}
+#recruteurs {
+    background: linear-gradient(115deg, #312e81, #5633cb 65%, #0e7490);
+    border: 1px solid #ffffff38;
+}
+.home .landingFooter {
+    margin-top: -56px;
+    padding: 110px max(6%, (100% - 1200px) / 2) 50px;
+    background: radial-gradient(ellipse at 82% 0, #232b61, transparent 70%), #0c1326;
+    color: #dbeafe;
+    gap: 24px;
+}
+.landingFooter .wordmark { color: white; }
+.landingFooter .wordmark span, .home .landingFooter a:hover { color: #b9b6ff; }
