@@ -11,10 +11,11 @@ export default function Jobs({ jobs, filters, contracts, counts, activeStatus, s
     if (counts)
         return (
             <Workspace
+                caption={recruiter ? 'Recrutement' : 'Administration'}
                 title={recruiter ? 'Mes offres' : 'Gestion des offres'}
                 action={
                     recruiter && (
-                        <Button href="/recruiter/offres/nouvelle">
+                        <Button variant="light" href="/recruiter/offres/nouvelle">
                             <Plus />
                             Publier une offre
                         </Button>

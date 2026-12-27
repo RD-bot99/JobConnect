@@ -1,3 +1,21 @@
+import Aurora from './Aurora'
+import { Building2, UserRound } from 'lucide-react'
+
+export function Identity({ values, company = false }) {
+    const Icon = company ? Building2 : UserRound
+    return (
+        <div className="editorIntro identity">
+            <Aurora />
+            <Icon aria-hidden="true" />
+            <div>
+                <span>{company ? 'Entreprise' : 'Candidat'}</span>
+                <h2>{company ? values.company_name || 'Mon entreprise' : values.name || 'Mon profil'}</h2>
+                <p>{company ? values.activity_sector : [values.professional_title, values.city].filter(Boolean).join(' · ')}</p>
+            </div>
+        </div>
+    )
+}
+
 export const candidateFields = [
     ['name', 'Nom complet'],
     ['professional_title', 'Titre professionnel'],

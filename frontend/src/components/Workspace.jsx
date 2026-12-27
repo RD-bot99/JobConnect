@@ -1,5 +1,6 @@
 import { Head, Link, usePage, router } from '@inertiajs/react'
-import { useState } from 'react'
+import Aurora from './Aurora'
+import { useEffect, useState } from 'react'
 import {
     LayoutDashboard,
     BriefcaseBusiness,
@@ -71,11 +72,27 @@ function Navigation({ close }) {
     )
 }
 
-export default function Workspace({ title, action, children, guest = false }) {
+function Notice({ type, message, temporary }) {
+    const [visible, setVisible] = useState(true)
+    useEffect(() => {
+        if (!temporary) return
+        const timer = setTimeout(() => setVisible(false), 5000)
+        return () => clearTimeout(timer)
+    }, [temporary])
+    if (!visible) return null
+    return (
+        <p className={'notice ' + type} role={type === 'error' ? 'alert' : 'status'}>
+            {message}
+        </p>
+    )
+}
+
+export default function Workspace({ title, caption, action, children, guest = false }) {
     const [menu, setMenu] = useState(false)
     const {
         auth: { user },
         feedback,
+        loginSuccess,
         urls,
         aboutUrl,
         jobsUrl,
@@ -84,12 +101,19 @@ export default function Workspace({ title, action, children, guest = false }) {
         <main className="desk">
             <Head title={title} />
             {Object.entries(feedback).map(([type, message]) => (
-                <p className={'notice ' + type} key={type} role={type === 'error' ? 'alert' : 'status'}>
-                    {message}
-                </p>
+                <Notice
+                    key={type + message}
+                    type={type}
+                    message={message}
+                    temporary={loginSuccess && type === 'success'}
+                />
             ))}
-            <div className="heading">
-                <h1>{title}</h1>
+            <div className={caption ? 'heading welcome pageBanner' : 'heading'}>
+                {caption && <Aurora />}
+                <div>
+                    {caption && <small>{caption}</small>}
+                    <h1>{title}</h1>
+                </div>
                 {action}
             </div>
             {children}

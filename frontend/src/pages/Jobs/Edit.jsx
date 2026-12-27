@@ -13,7 +13,10 @@ function OfferPreview({ data }) {
     )
 }
 
-export default function Edit({ job, contracts }) {
+export default function Edit({ job, contracts, today }) {
+    const original = job?.publication_date
+    const publicationMin = (data) =>
+        original < today && data.publication_date === original ? original : today
     const groups = [
         {
             title: 'Informations générales',
@@ -27,8 +30,8 @@ export default function Edit({ job, contracts }) {
         {
             title: 'Publication',
             fields: [
-                ['publication_date', 'Date de publication', 'date'],
-                ['deadline', 'Date limite', 'date'],
+                ['publication_date', 'Date de publication', 'date', false, publicationMin],
+                ['deadline', 'Date limite', 'date', false, (data) => data.publication_date],
             ],
         },
         {

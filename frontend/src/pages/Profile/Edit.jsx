@@ -1,5 +1,5 @@
 import Workspace from '../../components/Workspace'
-import { candidateFields, companyFields } from '../../components/Profiles'
+import { candidateFields, companyFields, Identity } from '../../components/Profiles'
 import { EditForm } from '../../components/Forms'
 
 export default function Edit({ user, profile, companyProfile }) {
@@ -7,6 +7,7 @@ export default function Edit({ user, profile, companyProfile }) {
     return (
         <Workspace title={companyProfile ? 'Profil entreprise' : 'Modifier mon profil'}>
             <EditForm
+                preview={(data) => <Identity values={data} company={!!companyProfile} />}
                 groups={[
                     {
                         title: companyProfile ? 'Identité et coordonnées' : 'Informations personnelles',

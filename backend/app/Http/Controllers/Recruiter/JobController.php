@@ -76,6 +76,7 @@ class JobController extends Controller
         Gate::authorize('create', Job::class);
 
         return Inertia::render('Jobs/Edit', [
+            'today' => today('Africa/Casablanca')->toDateString(),
             'user' => $user,
             'companyProfile' => $companyProfile,
         ]);
@@ -108,6 +109,7 @@ class JobController extends Controller
         Gate::authorize('update', $job);
 
         return Inertia::render('Jobs/Edit', [
+            'today' => today('Africa/Casablanca')->toDateString(),
             'user' => $request->user(),
             'companyProfile' => $request->user()->companyProfile,
             'job' => PageData::job($job),

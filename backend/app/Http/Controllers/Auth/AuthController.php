@@ -55,6 +55,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
+        $request->session()->flash('loginSuccess', true);
         $intended = $request->session()->pull('url.intended');
         if ($intended && str_contains($intended, '/offres/')) {
             return redirect()

@@ -100,6 +100,13 @@ try {
             await page.waitForSelector(
                 '.desk section:has(a[href="/recruiter/candidatures"]) :is(.records, .empty)',
             )
+        if (role === 'candidate') {
+            const notice = page.locator('.notice.success')
+            await notice.waitFor()
+            const start = Date.now()
+            await notice.waitFor({ state: 'hidden', timeout: 6000 })
+            assert(Date.now() - start >= 4000)
+        }
         await inspect(null, role)
     }
     async function follow(selector) {
@@ -149,13 +156,17 @@ try {
     await inspect('/recruiter/offres/nouvelle', 'creation')
     await page.fill('[name=title]', 'Aperçu')
     assert.equal(await page.locator('.editorIntro h2').innerText(), 'Aperçu')
+    const publication = page.locator('[name=publication_date]')
+    const today = await publication.getAttribute('min')
+    await publication.fill('2000-01-01')
+    assert(await publication.evaluate((input) => input.validity.rangeUnderflow))
     const title = 'Responsable des opérations'
     for (const [name, value] of Object.entries({
         title,
         city: 'Rabat',
         description: 'Mission de test',
         requirements: 'Profil de test',
-        publication_date: '2026-01-01',
+        publication_date: today,
         deadline: '2099-01-01',
     })) {
         await page.fill('[name=' + name + ']', value)
@@ -176,7 +187,12 @@ try {
     await page.click('.apply button')
     await page.waitForURL('**/candidate/candidatures/*')
     await inspect(null)
-    await inspect('/candidate/candidatures')
+    await page.click('.pageBanner a')
+    await page.waitForURL('**/candidate/candidatures')
+    await inspect('/candidate/candidatures?status=pending')
+    await page.locator('td a').first().click()
+    await page.click('.pageBanner a')
+    await page.waitForURL('**/candidate/candidatures?status=pending')
     await login('rh@atlas.ma', 'recruiter')
     await inspect('/recruiter/candidatures')
     await follow('td a')

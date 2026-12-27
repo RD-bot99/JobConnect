@@ -1,3 +1,5 @@
+import { ArrowLeft } from 'lucide-react'
+import { Link } from '@inertiajs/react'
 import Workspace from '../../components/Workspace'
 import CvDownload from '../../components/CvDownload'
 import { date, Status, Confirm } from '../../components/Records'
@@ -11,7 +13,15 @@ export default function Application({ application: item, auth }) {
     const base = list + '/' + item.id
     const subject = candidate?.name + ' · Cette décision est définitive.'
     return (
-        <Workspace title={job.title} action={<a href={list}>Toutes les candidatures</a>}>
+        <Workspace
+            caption="Détail de la candidature"
+            title={job.title}
+            action={
+                <Link className="btn light" href={list + location.search}>
+                    <ArrowLeft size={18} /> Retour aux candidatures
+                </Link>
+            }
+        >
             <div className="split">
                 <section className="sheet">
                     <div className="heading">

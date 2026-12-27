@@ -17,6 +17,7 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'auth.user' => fn () => $request->user()?->only('id', 'name', 'role'),
+            'loginSuccess' => fn () => $request->session()->get('loginSuccess', false),
             'feedback' => fn () => $request->session()->only(['error', 'success', 'warning']),
             'jobsUrl' => route('jobs.index'),
             'dashboardUrl' => route('dashboard'),

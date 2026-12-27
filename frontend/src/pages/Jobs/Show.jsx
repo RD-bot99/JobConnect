@@ -10,6 +10,7 @@ export default function Show({ job, auth, manage, existingApplication, urls }) {
     const back = manage ? '/' + auth.user.role + '/offres' : candidate ? '/candidate/offres' : '/offres'
     return (
         <Workspace
+            caption={job.company}
             title={job.title}
             guest={!manage && !candidate}
             action={<a href={back}>Toutes les offres</a>}
@@ -17,7 +18,7 @@ export default function Show({ job, auth, manage, existingApplication, urls }) {
             <div className="split">
                 <section className="sheet">
                     <div className="heading">
-                        <h2>{job.company}</h2>
+                        <h2>À propos de l’offre</h2>
                         <Status value={job.status} />
                     </div>
                     <p>

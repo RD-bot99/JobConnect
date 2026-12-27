@@ -179,17 +179,29 @@ class DemoAccountsTest extends TestCase
             'salary' => '12 000 MAD',
             'description' => 'Description de l’offre de test.',
             'requirements' => 'Expérience confirmée.',
-            'publication_date' => now()->toDateString(),
+            'publication_date' => today('Africa/Casablanca')->toDateString(),
             'deadline' => now()->addDays(30)->toDateString(),
         ];
 
         $this->actingAs($recruiter)
-            ->post(route('recruiter.jobs.store'), $jobData)
+            ->post(route('recruiter.jobs.store'), [
+                ...$jobData,
+                'publication_date' => today('Africa/Casablanca')->subDay()->toDateString(),
+            ])->assertSessionHasErrors('publication_date');
+
+        $this->post(route('recruiter.jobs.store'), $jobData)
             ->assertRedirect(route('recruiter.jobs.index'));
 
         $job = Job::where('title', 'Offre de test')->firstOrFail();
         $this->assertSame(Job::STATUS_PUBLISHED, $job->status);
 
+        $job->update(['publication_date' => today('Africa/Casablanca')->subDays(2)]);
+        $this->put(route('recruiter.jobs.update', $job), [
+            ...$jobData,
+            'publication_date' => today('Africa/Casablanca')->subDay()->toDateString(),
+        ])->assertSessionHasErrors('publication_date');
+
+        $jobData['publication_date'] = $job->publication_date->toDateString();
         $this->put(route('recruiter.jobs.update', $job), [
             ...$jobData,
             'title' => 'Offre de test mise à jour',

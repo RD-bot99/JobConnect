@@ -22,7 +22,7 @@ export function SearchBar({ search, name, value, placeholder }) {
 }
 
 function Field({ field, form }) {
-    const [name, text, kind = 'text', optional = false] = field
+    const [name, text, kind = 'text', optional = false, min] = field
     const Tag = Array.isArray(kind) ? 'select' : kind === 'textarea' ? 'textarea' : 'input'
     const error = form.errors[name]
     return (
@@ -31,6 +31,7 @@ function Field({ field, form }) {
             {optional && ' (facultatif)'}
             <Tag
                 name={name}
+                min={min?.(form.data)}
                 required={!optional}
                 value={form.data[name]}
                 aria-invalid={!!error}

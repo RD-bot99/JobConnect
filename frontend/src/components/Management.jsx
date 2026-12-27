@@ -1,3 +1,4 @@
+import { ArrowUpRight, BriefcaseBusiness, UserRound } from 'lucide-react'
 import { Link, usePage } from '@inertiajs/react'
 import { Confirm, Records, Status, date } from './Records'
 import { roles } from './Workspace'
@@ -30,7 +31,9 @@ export function JobRows({ jobs, manage = false }) {
                 const url = '/' + role + '/offres/' + job.id
                 return [
                     job.id,
-                    <Link href={url}>{job.title}</Link>,
+                    <Link className="recordTitle" href={url}>
+                        <BriefcaseBusiness /> {job.title}
+                    </Link>,
                     admin ? job.company : job.city,
                     <Status value={job.status} />,
                     job.applications_count,
@@ -70,16 +73,21 @@ export function UserRows({ users, manage = false }) {
 
 export function ApplicationRows({ applications }) {
     const { role } = usePage().props.auth.user
+    const list = '/' + role + '/candidatures'
+    const query = location.pathname === list ? location.search : ''
+    const Icon = role === 'candidate' ? BriefcaseBusiness : UserRound
     return (
         <Records
             columns={['Offre', role === 'candidate' ? 'Entreprise' : 'Candidat', 'Date', 'Statut', 'Actions']}
             rows={applications.map((item) => [
                 item.id,
-                item.job.title,
+                <span className="recordTitle"><Icon /> {item.job.title}</span>,
                 item.candidate?.name || item.job.company,
                 date(item.date),
                 <Status value={item.status} />,
-                <Link href={'/' + role + '/candidatures/' + item.id}>Consulter</Link>,
+                <Link className="recordOpen" href={list + '/' + item.id + query}>
+                    Consulter <ArrowUpRight size={16} />
+                </Link>,
             ])}
         />
     )

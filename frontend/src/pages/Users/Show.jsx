@@ -7,7 +7,7 @@ import { companyFields, candidateFields } from '../../components/Profiles'
 export default function User({ user, profile }) {
     const company = user.role === 'recruiter'
     return (
-        <Workspace title={user.name} action={<a href="/admin/utilisateurs">Tous les utilisateurs</a>}>
+        <Workspace caption="Fiche utilisateur" title={user.name} action={<a href="/admin/utilisateurs">Tous les utilisateurs</a>}>
             <div className="split">
                 <section className="sheet">
                     <h2>
